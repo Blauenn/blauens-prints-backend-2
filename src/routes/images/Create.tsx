@@ -58,7 +58,7 @@ function RouteComponent() {
 
       <div className="flex flex-col gap-4 mt-8">
         <div className="flex gap-4 h-80">
-          {selectedImage ? (
+          {selectedImage && (
             <section className={`h-full shrink-0 section-box`}>
               <img
                 src={
@@ -69,7 +69,7 @@ function RouteComponent() {
                 className={`block h-full w-auto object-contain rounded-xl shadow-md`}
               />
             </section>
-          ) : null}
+          )}
 
           <FileSelector
             className={`flex-1 min-w-0 min-h-0 h-full`}
@@ -141,13 +141,11 @@ function RouteComponent() {
                 setIsUploading(true);
 
                 try {
-                  const result = await uploadImage(selectedImage);
+                  await uploadImage(selectedImage);
 
                   setImages((current) =>
                     current.filter((_, index) => index !== selectedIndex),
                   );
-
-                  console.log(result);
                 } catch (error) {
                   console.error("Failed to upload image:", error);
                 } finally {
@@ -155,8 +153,8 @@ function RouteComponent() {
                 }
               }}
               className={`button shadow-xl fixed bottom-6 right-6 z-50 rounded-full p-6 flex gap-4 border border-gray-200 bg-gray-200/50 hover:border-invisible group 
-		    ${selectedImage ? Categories[selectedImage.category - 1].background_hover : ""}
-		    ${isUploading ? `${Categories[selectedImage.category - 1].background} opacity-90 border-invisible cursor-auto` : ""}`}
+		    ${selectedImage && Categories[selectedImage.category - 1].background_hover}
+		    ${isUploading && `${Categories[selectedImage.category - 1].background} opacity-90 border-invisible cursor-auto`}`}
             >
               <CloudArrowUpIcon
                 size={40}

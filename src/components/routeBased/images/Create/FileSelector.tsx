@@ -124,20 +124,17 @@ export default function FileSelector({
   return (
     <section className={`section-box min-h-0 ${className}`}>
       <div className="flex items-center justify-between mb-4">
-        <div className="flex flex-row items-center gap-2">
-          <ImagesIcon size={32} weight="duotone" className="hidden md:block" />
+        <div className="flex items-center gap-3">
+          <ImagesIcon size={32} weight="duotone" />
           <h1 className="text-xl font-bold">File selector</h1>
         </div>
 
-        {/* TODO: Disable onClick on the file list when files are present.*/}
-        {/* To add more files, we use a button instead.*/}
-
-        {images.length > 0 ? (
+        {images.length > 0 && (
           <div className="flex flex-row gap-6 items-center">
             <TrashIcon
               size={32}
               weight="duotone"
-              className="hover:text-red-400 transition-all duration-100"
+              className="opacity-50 hover:opacity-100 hover:text-red-400 transition-all duration-100"
               onClick={() =>
                 removeSelectedImage({
                   images,
@@ -147,7 +144,7 @@ export default function FileSelector({
                 })
               }
             />
-            <div className="flex flex-row gap-2">
+            <div className="flex gap-2">
               <CaretCircleLeftIcon
                 size={32}
                 weight="duotone"
@@ -155,7 +152,7 @@ export default function FileSelector({
                   selectedIndex == 0
                     ? "text-gray-300"
                     : "hover:text-pink-400 cursor-pointer"
-                } transition-all duration-100`}
+                } opacity-50 hover:opacity-100 transition-all duration-100`}
                 onClick={() =>
                   navigateImage({
                     setSelectedIndex,
@@ -172,7 +169,7 @@ export default function FileSelector({
                   selectedIndex == images.length - 1
                     ? "text-gray-300"
                     : "hover:text-pink-400 cursor-pointer"
-                } transition-all duration-100`}
+                } opacity-50 hover:opacity-100 transition-all duration-100`}
                 onClick={() =>
                   navigateImage({
                     setSelectedIndex,
@@ -186,12 +183,10 @@ export default function FileSelector({
             <PlusCircleIcon
               size={32}
               weight="duotone"
-              className="hover:text-green-400 transition-all duration-100"
+              className="opacity-50 hover:opacity-100 hover:text-green-400 transition-all duration-100"
               onClick={() => inputRef.current?.click()}
             />
           </div>
-        ) : (
-          ""
         )}
       </div>
 

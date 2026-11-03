@@ -106,11 +106,12 @@ export default function FileTechnicalInformation({
             ? selectedImage.imageUrl
             : URL.createObjectURL(selectedImage.file)
         }
-        className={`w-full ${horizontalImage ? "md:w-[352px]" : "md:w-[256px]"} rounded-xl shadow-md`}
+        className={`w-full rounded-xl shadow-md 
+	    ${horizontalImage ? "md:w-[352px]" : "md:w-[256px]"}`}
       />
 
       <div className="flex flex-col gap-4 w-full">
-        <div className="">
+        <div>
           <h1 className="text-2xl font-bold mb-2">{selectedImage.fileName}</h1>
           <p className="text-md opacity-50">
             {selectedImage.cameraName} · {selectedImage.cameraModel}
@@ -121,8 +122,8 @@ export default function FileTechnicalInformation({
         <div className="flex flex-col gap-2 mb-2">
           <InformationLine icon={ClockIcon} label="Captured date">
             <div className="flex flex-row items-center gap-2">
-              {dateDifference !== 0 ? (
-                dateDifference > 0 ? (
+              {dateDifference !== 0 &&
+                (dateDifference > 0 ? (
                   <p className={`font-semibold text-green-400`}>
                     (+{dateDifference}hr)
                   </p>
@@ -130,10 +131,7 @@ export default function FileTechnicalInformation({
                   <p className={`font-semibold text-red-400`}>
                     ({dateDifference}hr)
                   </p>
-                )
-              ) : (
-                ""
-              )}
+                ))}
               <p className="text-right">
                 {selectedImage.newDate?.toLocaleString()}
               </p>
@@ -147,7 +145,7 @@ export default function FileTechnicalInformation({
                 <ClockCounterClockwiseIcon
                   size={18}
                   weight="duotone"
-                  className="hover:text-blue-400 "
+                  className="hover:text-blue-400"
                   onClick={() => {
                     adjustDateTime(0);
                   }}
@@ -161,6 +159,7 @@ export default function FileTechnicalInformation({
               </div>
             </div>
           </InformationLine>
+
           {staticDisplayValues.map((item) => (
             <InformationLine
               icon={item.icon}
@@ -168,7 +167,7 @@ export default function FileTechnicalInformation({
               label={item.label}
             >
               <p
-                className={`${item.value == "undefined" ? "opacity-25 italic" : ""}`}
+                className={item.value == "undefined" ? "opacity-25 italic" : ""}
               >
                 {item.value}
               </p>

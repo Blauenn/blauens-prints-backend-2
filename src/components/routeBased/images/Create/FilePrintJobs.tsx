@@ -4,6 +4,7 @@ import type { ImportedImageData } from "#/types/Image";
 import type { People } from "#/types/People";
 import {
   ArrowCounterClockwiseIcon,
+  PrinterIcon,
   QuestionMarkIcon,
 } from "@phosphor-icons/react";
 import { printLabs } from "#/data/prints";
@@ -109,7 +110,7 @@ export default function FilePrintJobs({
                   size: "4x6",
                   paperType: "Matte",
                   sentToLabAt: null,
-                  recievedFromLabAt: null,
+                  receivedFromLabAt: null,
                   deliveredAt: null,
                 },
               ],
@@ -125,7 +126,7 @@ export default function FilePrintJobs({
       | "size"
       | "paperType"
       | "sentToLabAt"
-      | "recievedFromLabAt"
+      | "receivedFromLabAt"
       | "deliveredAt",
     value: number | string | null | undefined,
   ) {
@@ -145,12 +146,12 @@ export default function FilePrintJobs({
 
             // Clearing the first milestone resets everything downstream.
             if (field === "sentToLabAt" && value == null) {
-              updatedJob.recievedFromLabAt = null;
+              updatedJob.receivedFromLabAt = null;
               updatedJob.deliveredAt = null;
             }
 
             // Clearing the second milestone resets delivery information.
-            if (field === "recievedFromLabAt" && value == null) {
+            if (field === "receivedFromLabAt" && value == null) {
               updatedJob.deliveredAt = null;
             }
 
@@ -163,7 +164,11 @@ export default function FilePrintJobs({
   return (
     <section className={`section-box ${className}`}>
       <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold">Print jobs</h1>
+        <div className="flex items-center gap-3">
+          <PrinterIcon size={32} weight="duotone" />
+          <h1 className="text-xl font-bold">Print jobs</h1>
+        </div>
+
         {selectedImage.people.length > 0 ? (
           <div className="w-full flex flex-wrap gap-4">
             {selectedImage.people.map((person: People) => {
@@ -287,10 +292,10 @@ export default function FilePrintJobs({
                     <DateField
                       id={`received-from-lab-${person.id}`}
                       label="Received from lab at"
-                      value={printJob.recievedFromLabAt}
+                      value={printJob.receivedFromLabAt}
                       disabled={printJob.sentToLabAt === null}
                       onChange={(value) =>
-                        updatePrintJob(person.id, "recievedFromLabAt", value)
+                        updatePrintJob(person.id, "receivedFromLabAt", value)
                       }
                       selectedImage={selectedImage}
                     />
@@ -299,7 +304,7 @@ export default function FilePrintJobs({
                       id={`delivered-at-${person.id}`}
                       label="Delivered at"
                       value={printJob.deliveredAt}
-                      disabled={printJob.recievedFromLabAt === null}
+                      disabled={printJob.receivedFromLabAt === null}
                       onChange={(value) =>
                         updatePrintJob(person.id, "deliveredAt", value)
                       }

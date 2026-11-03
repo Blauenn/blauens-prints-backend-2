@@ -22,7 +22,10 @@ export default function FileImageThumbnailUrls({
       <div className="flex-1 min-h-0 overflow-y-scroll flex flex-col gap-4">
         {/* Image URL */}
         <div className="flex-1 min-h-0 flex flex-col gap-4">
-          <p className="text-md">Image URL</p>
+          <div className="flex items-center gap-3">
+            <ImageIcon size={26} weight="duotone" />
+            <h1 className="text-md font-bold">Image URL</h1>
+          </div>
           <textarea
             placeholder="Image URL"
             value={selectedImage.imageUrl}
@@ -41,7 +44,10 @@ export default function FileImageThumbnailUrls({
 
         {/* Thumbnail URL */}
         <div className="flex-1 min-h-0 flex flex-col gap-4">
-          <p className="text-md">Thumbnail URL</p>
+          <div className="flex items-center gap-3">
+            <ImageSquareIcon size={26} weight="duotone" />
+            <h1 className="text-md font-bold">Thumbnail URL</h1>
+          </div>
           <textarea
             placeholder="Thumbnail URL"
             value={selectedImage.thumbnailUrl}

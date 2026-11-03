@@ -51,7 +51,7 @@ export default function FilePeople({
 
   return (
     <div className={`flex flex-row gap-4 ${className}`}>
-      {selectedPerson ? (
+      {selectedPerson && (
         <FilePeopleInformation
           selectedIndex={selectedIndex}
           setImages={setImages}
@@ -60,16 +60,17 @@ export default function FilePeople({
           setSelectedPersonId={setSelectedPersonId}
           setPeople={setPeople}
         />
-      ) : null}
+      )}
 
       <section
         className={`${selectedPerson ? "basis-3/5" : "basis-full"} section-box min-w-64`}
       >
-        <div className="flex flex-row items-stretch gap-4 h-full">
-          <div className="flex flex-col justify-between">
+        <div className="flex items-stretch gap-4 h-full">
+          <div className="w-full flex flex-col justify-between">
             <div className="flex flex-col gap-4">
               <div
-                className={`field flex items-center gap-2 ${Categories[selectedImage.category - 1].focus_within} ${className}`}
+                className={`field flex items-center gap-2 ${className}
+		    ${Categories[selectedImage.category - 1].focus_within}`}
               >
                 <input
                   placeholder="Search people..."
@@ -102,9 +103,8 @@ export default function FilePeople({
                   <div
                     key={person.id}
                     onClick={() => setSelectedPersonId(person.id)}
-                    className={`button border text-white border-invisible 
+                    className={`button border text-white border-invisible hover:italic
 			${Categories[selectedImage.category - 1].background}
-			hover:italic
 			`}
                   >
                     <p>{person.facebook || person.instagram}</p>
@@ -117,8 +117,11 @@ export default function FilePeople({
                     onClick={() => setSelectedPersonId(person.id)}
                     className={`button border 
 			${Categories[selectedImage.category - 1].border_hover} 
-			${selectedPersonId == person.id ? Categories[selectedImage.category - 1].border : "border-gray-200"}
-			`}
+			${
+        selectedPersonId == person.id
+          ? Categories[selectedImage.category - 1].border
+          : "border-gray-200"
+      }`}
                   >
                     <p>{person.facebook || person.instagram}</p>
                   </div>

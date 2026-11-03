@@ -1,7 +1,7 @@
 import { Categories } from "#/constants/categories";
 import { updateSelectedImage } from "#/functions/images";
 import type { ImportedImageData } from "#/types/Image";
-import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
+import { ArchiveIcon, CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
 
 type Props = {
   selectedImage: ImportedImageData;
@@ -29,7 +29,11 @@ export default function FileCategory({
   return (
     <section className={`section-box flex gap-8 ${className}`}>
       <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold">Category</h1>
+        <div className="flex items-center gap-3">
+          <ArchiveIcon size={32} weight="duotone" />
+          <h1 className="text-xl font-bold">Category</h1>
+        </div>
+
         <div className="flex flex-wrap gap-2">
           {Categories.map((category) => (
             <label
@@ -37,9 +41,8 @@ export default function FileCategory({
               className={`button border border-gray-200 hover:border-invisible hover:text-white
 		  ${category.background_hover}
 		  ${
-        selectedImage.category === category.id
-          ? `text-white border-invisible ${category.background}`
-          : ""
+        selectedImage.category === category.id &&
+        `text-white border-invisible ${category.background}`
       }`}
             >
               <input
@@ -68,7 +71,8 @@ export default function FileCategory({
               }
               size={36}
               weight="duotone"
-              className={`opacity-50 hover:opacity-100 ${Categories[selectedImage.category - 1].color_hover} cursor-pointer transition-all duration-100`}
+              className={`opacity-50 hover:opacity-100 cursor-pointer transition-all duration-100
+		  ${Categories[selectedImage.category - 1].color_hover}`}
             />
             <CaretDownIcon
               onClick={() =>
@@ -81,7 +85,7 @@ export default function FileCategory({
               }
               size={36}
               weight="duotone"
-              className={`opacity-50 hover:opacity-100 -translate-y-2 ${Categories[selectedImage.category - 1].color_hover} cursor-pointer transition-all duration-100`}
+              className={`opacity-50 hover:opacity-100 -translate-y-2 cursor-pointer transition-all duration-100 ${Categories[selectedImage.category - 1].color_hover} `}
             />
           </div>
 

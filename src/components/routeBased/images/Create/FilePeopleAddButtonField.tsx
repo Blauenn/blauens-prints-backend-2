@@ -89,7 +89,13 @@ export default function FilePeopleAddButtonField({
   return (
     <div
       className={`field flex items-center gap-4 border 
-	  ${isSubmitting ? "border-gray-200" : isInstagram ? "border-pink-400" : "border-blue-400"}`}
+	  ${
+      isSubmitting
+        ? "border-gray-200"
+        : isInstagram
+          ? "border-pink-400"
+          : "border-blue-400"
+    }`}
     >
       <div className="flex flex-row gap-2 items-center">
         <button
@@ -118,7 +124,11 @@ export default function FilePeopleAddButtonField({
           <XCircleIcon
             size={22}
             weight="duotone"
-            className={`${isSubmitting ? "opacity-10 hover:opacity-10 cursor-auto" : "hover:text-red-400"} button-icon`}
+            className={`button-icon ${
+              isSubmitting
+                ? "opacity-10 hover:opacity-10 cursor-auto"
+                : "hover:text-red-400"
+            }`}
           />
         </button>
         <button
@@ -130,7 +140,11 @@ export default function FilePeopleAddButtonField({
           <CheckCircleIcon
             size={22}
             weight="duotone"
-            className={`${isSubmitting ? "opacity-10 hover:opacity-10 cursor-auto" : "hover:text-green-400"} button-icon`}
+            className={`${
+              isSubmitting
+                ? "opacity-10 hover:opacity-10 cursor-auto"
+                : "hover:text-green-400"
+            } button-icon`}
           />
         </button>
       </div>
@@ -159,7 +173,11 @@ export default function FilePeopleAddButtonField({
               setIsInstagram(false);
             }
           }}
-          className={`button-icon ${isSubmitting ? "opacity-10 text-gray-200" : "opacity-75 text-pink-400"}`}
+          className={`button-icon ${
+            isSubmitting
+              ? "opacity-10 text-gray-200"
+              : "opacity-75 text-pink-400"
+          }`}
         />
       ) : (
         <FacebookLogoIcon
@@ -170,7 +188,11 @@ export default function FilePeopleAddButtonField({
               setIsInstagram(true);
             }
           }}
-          className={`button-icon ${isSubmitting ? "opacity-10 text-gray-200" : "opacity-75 text-blue-400"}`}
+          className={`button-icon ${
+            isSubmitting
+              ? "opacity-10 text-gray-200"
+              : "opacity-75 text-blue-400"
+          }`}
         />
       )}
     </div>

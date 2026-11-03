@@ -1,6 +1,9 @@
 import { updateSelectedImage } from "#/functions/images";
 import type { ImportedImageData } from "#/types/Image";
-import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
+import {
+  ArrowCounterClockwiseIcon,
+  BookBookmarkIcon,
+} from "@phosphor-icons/react";
 import FileKeywordAddButtonField from "./FileKeywordAddButtonField";
 
 type Props = {
@@ -33,9 +36,12 @@ export default function FileKeywords({
 }: Props) {
   return (
     <section className={`section-box ${className}`}>
-      <div className="flex flex-row justify-between">
-        <h1 className="text-2xl font-bold mb-4">Keywords</h1>
-        <div className="flex flex-row gap-4">
+      <div className="flex justify-between">
+        <div className="flex gap-3">
+          <BookBookmarkIcon size={32} weight="duotone" />
+          <h1 className="text-xl font-bold mb-4">Keywords</h1>
+        </div>
+        <div className="flex gap-4">
           <ArrowCounterClockwiseIcon
             size={28}
             onClick={() => {
@@ -46,7 +52,7 @@ export default function FileKeywords({
                 selectedIndex,
               );
             }}
-            className="cursor-pointer hover:text-blue-400 transition-all duration-100"
+            className="opacity-50 hover:opacity-100 cursor-pointer hover:text-blue-400 transition-all duration-100"
           />
         </div>
       </div>

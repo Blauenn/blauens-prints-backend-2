@@ -82,132 +82,136 @@ export default function FilePeopleInformation({
     }
   }
   return (
-    <div className="relative basis-2/5 self-stretch">
-      <section
-        className={`section-box ${isEditing && "border-yellow-400"} h-full flex flex-col gap-4`}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex gap-4">
-            <XCircleIcon
-              onClick={() => {
-                setSelectedPersonId(0);
-              }}
-              size={26}
-              weight="duotone"
-              className={`opacity-50 hover:opacity-100 cursor-pointer transition-all duration-100`}
-            />
-          </div>
+    <section
+      className={`relative basis-2/5 self-stretch section-box h-full flex flex-col gap-4 
+	    ${isEditing && "border-yellow-400"}
+	    `}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex gap-4">
+          <XCircleIcon
+            onClick={() => {
+              setSelectedPersonId(0);
+            }}
+            size={26}
+            weight="duotone"
+            className={`opacity-50 hover:opacity-100 cursor-pointer transition-all duration-100`}
+          />
+        </div>
 
-          <div className="flex gap-4">
-            {isEditing ? (
-              <>
-                <CheckCircleIcon
-                  onClick={() => {
-                    if (!isUpdating) {
-                      handleSavePerson();
-                    }
-                  }}
-                  size={26}
-                  weight="duotone"
-                  className={`${isUpdating ? "opacity-10" : "opacity-50 hover:opacity-100 hover:text-green-400 cursor-pointer transition-all duration-100"}`}
-                />
-                <PencilSlashIcon
-                  onClick={() => {
-                    setPersonDraft({
-                      facebook: "",
-                      facebook_handle: "",
-                      instagram: "",
-                    });
-                    setIsEditing(false);
-                  }}
-                  size={26}
-                  weight="duotone"
-                  className="opacity-100 text-yellow-400 hover:text-red-400 cursor-pointer transition-all duration-100"
-                />
-              </>
-            ) : (
-              <PencilIcon
+        <div className="flex gap-4">
+          {isEditing ? (
+            <>
+              <CheckCircleIcon
                 onClick={() => {
-                  setPersonDraft({
-                    facebook: selectedPerson.facebook ?? "",
-                    facebook_handle: selectedPerson.facebookHandle ?? "",
-                    instagram: selectedPerson.instagram ?? "",
-                  });
-                  setIsEditing(true);
+                  if (!isUpdating) {
+                    handleSavePerson();
+                  }
                 }}
                 size={26}
                 weight="duotone"
-                className="opacity-50 hover:opacity-100 hover:text-yellow-400 cursor-pointer transition-all duration-100"
+                className={`${
+                  isUpdating
+                    ? "opacity-10"
+                    : "opacity-50 hover:opacity-100 hover:text-green-400 cursor-pointer transition-all duration-100"
+                }`}
               />
+              <PencilSlashIcon
+                onClick={() => {
+                  setPersonDraft({
+                    facebook: "",
+                    facebook_handle: "",
+                    instagram: "",
+                  });
+                  setIsEditing(false);
+                }}
+                size={26}
+                weight="duotone"
+                className="opacity-100 text-yellow-400 hover:text-red-400 cursor-pointer transition-all duration-100"
+              />
+            </>
+          ) : (
+            <PencilIcon
+              onClick={() => {
+                setPersonDraft({
+                  facebook: selectedPerson.facebook ?? "",
+                  facebook_handle: selectedPerson.facebookHandle ?? "",
+                  instagram: selectedPerson.instagram ?? "",
+                });
+                setIsEditing(true);
+              }}
+              size={26}
+              weight="duotone"
+              className="opacity-50 hover:opacity-100 hover:text-yellow-400 cursor-pointer transition-all duration-100"
+            />
+          )}
+        </div>
+      </div>
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-2">
+          <InformationLine label="Facebook" icon={FacebookLogoIcon}>
+            {isEditing ? (
+              <input
+                value={personDraft.facebook}
+                onChange={(event) =>
+                  setPersonDraft((current) => ({
+                    ...current,
+                    facebook: event.target.value,
+                  }))
+                }
+                className="text-end border-b border-gray-400"
+              />
+            ) : selectedPerson.facebook ? (
+              <p>{selectedPerson.facebook}</p>
+            ) : (
+              <em className="opacity-50">None</em>
             )}
-          </div>
-        </div>
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-2">
-            <InformationLine label="Facebook" icon={FacebookLogoIcon}>
-              {isEditing ? (
-                <input
-                  value={personDraft.facebook}
-                  onChange={(event) =>
-                    setPersonDraft((current) => ({
-                      ...current,
-                      facebook: event.target.value,
-                    }))
-                  }
-                  className="text-end border-b border-gray-400"
-                />
-              ) : selectedPerson.facebook ? (
-                <p>{selectedPerson.facebook}</p>
-              ) : (
-                <em className="opacity-50">None</em>
-              )}
-            </InformationLine>
+          </InformationLine>
 
-            <InformationLine label="Facebook handle" icon={AtIcon}>
-              {isEditing ? (
-                <input
-                  value={personDraft.facebook_handle}
-                  onChange={(event) =>
-                    setPersonDraft((current) => ({
-                      ...current,
-                      facebook_handle: event.target.value,
-                    }))
-                  }
-                  className="text-end border-b border-gray-400"
-                />
-              ) : selectedPerson.facebookHandle ? (
-                <p>{selectedPerson.facebookHandle}</p>
-              ) : (
-                <em className="opacity-50">None</em>
-              )}
-            </InformationLine>
+          <InformationLine label="Facebook handle" icon={AtIcon}>
+            {isEditing ? (
+              <input
+                value={personDraft.facebook_handle}
+                onChange={(event) =>
+                  setPersonDraft((current) => ({
+                    ...current,
+                    facebook_handle: event.target.value,
+                  }))
+                }
+                className="text-end border-b border-gray-400"
+              />
+            ) : selectedPerson.facebookHandle ? (
+              <p>{selectedPerson.facebookHandle}</p>
+            ) : (
+              <em className="opacity-50">None</em>
+            )}
+          </InformationLine>
 
-            <InformationLine label="Instagram" icon={InstagramLogoIcon}>
-              {isEditing ? (
-                <input
-                  value={personDraft.instagram}
-                  onChange={(event) =>
-                    setPersonDraft((current) => ({
-                      ...current,
-                      instagram: event.target.value,
-                    }))
-                  }
-                  className="text-end border-b border-gray-400"
-                />
-              ) : selectedPerson.instagram ? (
-                <p>{selectedPerson.instagram}</p>
-              ) : (
-                <em className="opacity-50">None</em>
-              )}
-            </InformationLine>
-          </div>
-          <div>
-            <em className="font-semibold opacity-50">
-              TODO: Add an image related to this person. Show 1-3 images.
-            </em>
-          </div>
+          <InformationLine label="Instagram" icon={InstagramLogoIcon}>
+            {isEditing ? (
+              <input
+                value={personDraft.instagram}
+                onChange={(event) =>
+                  setPersonDraft((current) => ({
+                    ...current,
+                    instagram: event.target.value,
+                  }))
+                }
+                className="text-end border-b border-gray-400"
+              />
+            ) : selectedPerson.instagram ? (
+              <p>{selectedPerson.instagram}</p>
+            ) : (
+              <em className="opacity-50">None</em>
+            )}
+          </InformationLine>
         </div>
-      </section>
+        <div>
+          <em className="font-semibold opacity-50">
+            TODO: Add an image related to this person. Show 1-3 images.
+          </em>
+        </div>
+      </div>
 
       <button
         type="button"
@@ -233,24 +237,27 @@ export default function FilePeopleInformation({
             }),
           );
         }}
-        className={`absolute bottom-4 right-4 z-10 button shadow-xl rounded-full bg-gray-200/50 text-gray-500 p-4 group
-    ${selectedImage ? Categories[selectedImage.category - 1].background_hover : ""}
+        className={`absolute bottom-4 right-4 z-10 button shadow-xl rounded-full bg-gray-200/50 text-gray-500 p-4 group ${
+          selectedImage
+            ? Categories[selectedImage.category - 1].background_hover
+            : ""
+        }
   `}
       >
-        {isPersonAdded ? (
-          <MinusCircleIcon
+        {!isPersonAdded ? (
+          <PlusCircleIcon
             size={32}
             weight="duotone"
             className="group-hover:text-white"
           />
         ) : (
-          <PlusCircleIcon
+          <MinusCircleIcon
             size={32}
             weight="duotone"
             className="group-hover:text-white"
           />
         )}
       </button>
-    </div>
+    </section>
   );
 }
