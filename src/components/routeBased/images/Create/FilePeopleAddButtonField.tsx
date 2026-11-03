@@ -143,6 +143,10 @@ export default function FilePeopleAddButtonField({
         onChange={(event) => {
           setAddingPersonValue(event.target.value);
         }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") handleAddPerson();
+          if (event.key === "Escape") setAddingPerson(false);
+        }}
         className="flex-1 outline-none"
       />
 

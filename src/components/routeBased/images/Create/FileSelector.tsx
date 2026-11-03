@@ -6,6 +6,7 @@ import {
   CaretCircleLeftIcon,
   CaretCircleRightIcon,
   ImagesIcon,
+  PlusCircleIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
@@ -121,15 +122,18 @@ export default function FileSelector({
   }, [images.length, setSelectedIndex]);
 
   return (
-    <section className={`section-box ${className}`}>
+    <section className={`section-box min-h-0 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex flex-row items-center gap-2">
-          <ImagesIcon size={28} weight="duotone" className="hidden md:block" />
+          <ImagesIcon size={32} weight="duotone" className="hidden md:block" />
           <h1 className="text-xl font-bold">File selector</h1>
         </div>
 
+        {/* TODO: Disable onClick on the file list when files are present.*/}
+        {/* To add more files, we use a button instead.*/}
+
         {images.length > 0 ? (
-          <div className="flex flex-row gap-4 md:gap-6 items-center">
+          <div className="flex flex-row gap-6 items-center">
             <TrashIcon
               size={32}
               weight="duotone"
@@ -145,9 +149,13 @@ export default function FileSelector({
             />
             <div className="flex flex-row gap-2">
               <CaretCircleLeftIcon
-                size={28}
+                size={32}
                 weight="duotone"
-                className={`${selectedIndex == 0 ? "text-gray-300" : "hover:text-pink-400 cursor-pointer"} transition-all duration-100`}
+                className={`${
+                  selectedIndex == 0
+                    ? "text-gray-300"
+                    : "hover:text-pink-400 cursor-pointer"
+                } transition-all duration-100`}
                 onClick={() =>
                   navigateImage({
                     setSelectedIndex,
@@ -158,9 +166,13 @@ export default function FileSelector({
                 }
               />
               <CaretCircleRightIcon
-                size={28}
+                size={32}
                 weight="duotone"
-                className={`${selectedIndex == images.length - 1 ? "text-gray-300" : "hover:text-pink-400 cursor-pointer"} transition-all duration-100`}
+                className={`${
+                  selectedIndex == images.length - 1
+                    ? "text-gray-300"
+                    : "hover:text-pink-400 cursor-pointer"
+                } transition-all duration-100`}
                 onClick={() =>
                   navigateImage({
                     setSelectedIndex,
@@ -171,16 +183,27 @@ export default function FileSelector({
                 }
               />
             </div>
+            <PlusCircleIcon
+              size={32}
+              weight="duotone"
+              className="hover:text-green-400 transition-all duration-100"
+              onClick={() => inputRef.current?.click()}
+            />
           </div>
         ) : (
           ""
         )}
       </div>
+
       <div
-        onClick={() => inputRef.current?.click()}
+        onClick={() => {
+          if (images.length == 0) {
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(event) => event.preventDefault()}
         onDrop={handleDrop}
-        className={`w-full max-h-80 overflow-y-auto grid gap-2 select-none grid-cols-12 
+        className={`w-full flex-1 max-h-60 overflow-y-auto grid gap-2 select-none grid-cols-10 
 	    ${images.length <= 0 ? "border border-gray-200 rounded-xl" : ""}`}
       >
         <input
@@ -217,7 +240,7 @@ export default function FileSelector({
             </div>
           ))
         ) : (
-          <div className="col-span-full h-auto flex flex-col gap-4 items-center justify-center">
+          <div className="col-span-full h-full min-h-64 flex flex-col gap-4 items-center justify-center">
             <ImagesIcon size={64} className="opacity-50" />
             <p className="text-xl italic opacity-50">
               Drag and drop images here...

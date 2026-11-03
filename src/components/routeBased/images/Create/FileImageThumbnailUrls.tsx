@@ -16,41 +16,47 @@ export default function FileImageThumbnailUrls({
   className,
 }: Props) {
   return (
-    <section className={`section-box flex gap-8 ${className}`}>
-      {/* Image URL */}
-      <div className="flex-1 flex flex-row col-span-3 gap-4 items-center">
-        <ImageIcon size={28} weight="duotone" className="opacity-50" />
-        <input
-          placeholder="Image URL"
-          value={selectedImage.imageUrl}
-          className={`field w-full`}
-          onChange={(event) => {
-            updateSelectedImage(
-              "imageUrl",
-              event.target.value,
-              setImages,
-              selectedIndex,
-            );
-          }}
-        />
-      </div>
+    <section
+      className={`section-box flex flex-col h-full min-h-0 ${className}`}
+    >
+      <div className="flex-1 min-h-0 overflow-y-scroll flex flex-col gap-4">
+        {/* Image URL */}
+        <div className="flex-1 min-h-0 flex flex-col gap-4">
+          <p className="text-md">Image URL</p>
+          <textarea
+            placeholder="Image URL"
+            value={selectedImage.imageUrl}
+            className="field w-full resize-none"
+            onChange={(event) => {
+              updateSelectedImage(
+                "imageUrl",
+                event.target.value,
+                setImages,
+                selectedIndex,
+              );
+            }}
+            rows={3}
+          ></textarea>
+        </div>
 
-      {/* Thumbnail URL */}
-      <div className="flex-1 flex flex-row col-span-3 gap-4 items-center">
-        <ImageSquareIcon size={28} weight="duotone" className="opacity-50" />
-        <input
-          placeholder="Thumbnail URL"
-          value={selectedImage.thumbnailUrl}
-          className={`field w-full`}
-          onChange={(event) => {
-            updateSelectedImage(
-              "thumbnailUrl",
-              event.target.value,
-              setImages,
-              selectedIndex,
-            );
-          }}
-        />
+        {/* Thumbnail URL */}
+        <div className="flex-1 min-h-0 flex flex-col gap-4">
+          <p className="text-md">Thumbnail URL</p>
+          <textarea
+            placeholder="Thumbnail URL"
+            value={selectedImage.thumbnailUrl}
+            className="field w-full resize-none"
+            onChange={(event) => {
+              updateSelectedImage(
+                "thumbnailUrl",
+                event.target.value,
+                setImages,
+                selectedIndex,
+              );
+            }}
+            rows={3}
+          ></textarea>
+        </div>
       </div>
     </section>
   );

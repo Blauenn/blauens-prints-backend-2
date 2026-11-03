@@ -1,11 +1,18 @@
 export type People = {
   id: number;
   facebook: string;
-  facebook_handle: string;
+  facebookHandle: string;
   instagram: string;
 };
 
 export type AddPersonToDBData = {
   value: string;
   addingInstagram: boolean;
+};
+
+export type UpdatePersonData = {
+  id: number;
+  facebook: string;
+  facebookHandle: string;
+  instagram: string;
 };

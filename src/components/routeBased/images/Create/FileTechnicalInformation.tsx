@@ -98,7 +98,7 @@ export default function FileTechnicalInformation({
 
   return (
     <section
-      className={`section-box flex flex-col md:flex-row gap-8 items-start ${className}`}
+      className={`section-box flex flex-row gap-8 items-start ${className}`}
     >
       <img
         src={

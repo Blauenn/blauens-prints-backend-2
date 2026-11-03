@@ -1,9 +1,7 @@
 import { updateSelectedImage } from "#/functions/images";
 import type { ImportedImageData } from "#/types/Image";
-import {
-  ArrowCounterClockwiseIcon,
-  PlusCircleIcon,
-} from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
+import FileKeywordAddButtonField from "./FileKeywordAddButtonField";
 
 type Props = {
   selectedImage: ImportedImageData;
@@ -50,35 +48,33 @@ export default function FileKeywords({
             }}
             className="cursor-pointer hover:text-blue-400 transition-all duration-100"
           />
-          <PlusCircleIcon
-            size={28}
-            weight="duotone"
-            className="cursor-pointer hover:text-green-400 transition-all duration-100"
-          />
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {selectedImage.newKeywords.length > 0 ? (
-          selectedImage.newKeywords.map((keyword: string) => (
-            <div
-              key={keyword}
-              onClick={() =>
-                removeKeyword(
-                  selectedImage.newKeywords,
-                  keyword,
-                  setImages,
-                  selectedIndex,
-                )
-              }
-              className={`button flex flex-row items-center justify-between gap-2 bg-gray-200 hover:bg-red-400 hover:text-white hover:italic`}
-            >
-              <p>{keyword}</p>
-            </div>
-          ))
-        ) : (
-          <p className="text-md opacity-50 italic">No keywords</p>
-        )}
+      <div className="flex-1 min-h-0 overflow-y-scroll">
+        <div className="flex flex-wrap gap-2">
+          <FileKeywordAddButtonField
+            setImages={setImages}
+            selectedIndex={selectedIndex}
+          />
+          {selectedImage.newKeywords.length > 0 &&
+            selectedImage.newKeywords.map((keyword: string) => (
+              <div
+                key={keyword}
+                onClick={() =>
+                  removeKeyword(
+                    selectedImage.newKeywords,
+                    keyword,
+                    setImages,
+                    selectedIndex,
+                  )
+                }
+                className={`button flex flex-row items-center justify-between gap-2 bg-gray-200 hover:bg-red-400 hover:text-white hover:italic`}
+              >
+                <p>{keyword}</p>
+              </div>
+            ))}
+        </div>
       </div>
     </section>
   );

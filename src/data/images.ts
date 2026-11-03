@@ -1,5 +1,5 @@
-import { uploadImageToDB } from "#/server/images";
-import type { ImportedImageData } from "#/types/Image";
+import { getImagesFromDB, uploadImageToDB } from "#/server/images";
+import type { ImageRecord, ImportedImageData } from "#/types/Image";
 
 export type ImageNumber = {
   category: number;
@@ -28,6 +28,18 @@ export function getNextImageNumber(category: number) {
   return number;
 }
 
+export const images: ImageRecord[] = [];
+
+// SELECT
+export async function getImages() {
+  const result = await getImagesFromDB();
+
+  images.splice(0, images.length, ...result);
+
+  return result;
+}
+
+// INSERT
 export async function uploadImage(data: ImportedImageData) {
   const { file, ...imageData } = data;
 

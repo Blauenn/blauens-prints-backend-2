@@ -1,18 +1,11 @@
 import { Categories } from "#/constants/categories";
 import type { ImportedImageData } from "#/types/Image";
 import type { People } from "#/types/People";
-import {
-  AtIcon,
-  FacebookLogoIcon,
-  IdentificationBadgeIcon,
-  InstagramLogoIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react";
+import { XCircleIcon } from "@phosphor-icons/react";
 import type React from "react";
 import { useState } from "react";
-import InformationLine from "./InformationLine";
-import { updateSelectedImage } from "#/functions/images";
 import FilePeopleAddButton from "./FilePeopleAddButton";
+import FilePeopleInformation from "./FilePeopleInformation";
 
 type Props = {
   selectedImage: ImportedImageData;
@@ -35,13 +28,15 @@ export default function FilePeople({
   setPeopleSearch,
   className,
 }: Props) {
-  const [hoveredPersonId, setHoveredPersonId] = useState<number | null>(null);
-  const hoveredPerson = people.find((person) => person.id === hoveredPersonId);
+  const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
+  const selectedPerson = people.find(
+    (person) => person.id === selectedPersonId,
+  );
 
   const filteredPeople = people.filter((person) => {
     const matchesSearch = (
       person.facebook ||
-      person.facebook_handle ||
+      person.facebookHandle ||
       person.instagram
     )
       .toLowerCase()
@@ -55,127 +50,84 @@ export default function FilePeople({
   });
 
   return (
-    <section className={`section-box ${className}`}>
-      <div className="flex flex-row gap-4">
-        <div className="w-[60%] flex flex-col justify-between">
-          <div className="flex flex-col gap-4">
-            <div
-              className={`field flex items-center gap-2 ${Categories[selectedImage.category - 1].focus_within} ${className}`}
-            >
-              <input
-                placeholder="Search people..."
-                value={peopleSearch}
-                onChange={(event) => {
-                  setPeopleSearch(event.target.value);
-                }}
-                className="flex-1 outline-none"
-              />
+    <div className={`flex flex-row gap-4 ${className}`}>
+      {selectedPerson ? (
+        <FilePeopleInformation
+          selectedIndex={selectedIndex}
+          setImages={setImages}
+          selectedImage={selectedImage}
+          selectedPerson={selectedPerson}
+          setSelectedPersonId={setSelectedPersonId}
+          setPeople={setPeople}
+        />
+      ) : null}
 
-              <button
-                type="button"
-                onClick={() => setPeopleSearch("")}
-                className="cursor-pointer opacity-50 hover:text-red-400 hover:opacity-100 transition-all duration-100"
-              >
-                <XCircleIcon size={20} />
-              </button>
-            </div>
-
-            <div className="max-h-[256px] overflow-y-scroll flex flex-wrap gap-2 pb-4">
-              <FilePeopleAddButton
-                setImages={setImages}
-                selectedIndex={selectedIndex}
-                setPeople={setPeople}
-                peopleSearch={peopleSearch}
-                unresolvedPeople={selectedImage.unresolvedPeople}
-              />
-
-              {selectedImage.people.map((person: People) => (
-                <div
-                  key={person.id}
-                  onClick={() => {
-                    updateSelectedImage(
-                      "people",
-                      selectedImage.people.filter(
-                        (selectedPerson) => selectedPerson.id !== person.id,
-                      ),
-                      setImages,
-                      selectedIndex,
-                    );
-                  }}
-                  onMouseEnter={() => setHoveredPersonId(person.id)}
-                  className={`button border text-white border-invisible ${Categories[selectedImage.category - 1].background} hover:border-gray-200 hover:bg-transparent hover:text-black hover:italic`}
-                >
-                  <p>{person.facebook || person.instagram}</p>
-                </div>
-              ))}
-
-              {filteredPeople.map((person: People) => (
-                <div
-                  key={person.id}
-                  onClick={() =>
-                    updateSelectedImage(
-                      "people",
-                      [...selectedImage.people, person],
-                      setImages,
-                      selectedIndex,
-                    )
-                  }
-                  onMouseEnter={() => setHoveredPersonId(person.id)}
-                  className={`button border border-gray-200 hover:text-white ${Categories[selectedImage.category - 1].background_hover} hover:border-invisible`}
-                >
-                  <p>{person.facebook || person.instagram}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="w-[40%] min-h-[256px] section-box h-full">
-          <div className="flex flex-row gap-4 items-center justify-start mb-4">
-            <IdentificationBadgeIcon size={28} weight="duotone" />
-            <h1 className="text-xl font-semibold">Person information</h1>
-          </div>
-          {hoveredPerson ? (
+      <section
+        className={`${selectedPerson ? "basis-3/5" : "basis-full"} section-box min-w-64`}
+      >
+        <div className="flex flex-row items-stretch gap-4 h-full">
+          <div className="flex flex-col justify-between">
             <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-2">
-                <InformationLine label="Facebook" icon={FacebookLogoIcon}>
-                  {hoveredPerson.facebook ? (
-                    <p>{hoveredPerson.facebook}</p>
-                  ) : (
-                    <em className="opacity-50">None</em>
-                  )}
-                </InformationLine>
+              <div
+                className={`field flex items-center gap-2 ${Categories[selectedImage.category - 1].focus_within} ${className}`}
+              >
+                <input
+                  placeholder="Search people..."
+                  value={peopleSearch}
+                  onChange={(event) => {
+                    setPeopleSearch(event.target.value);
+                  }}
+                  className="flex-1 outline-none"
+                />
 
-                <InformationLine label="Facebook handle" icon={AtIcon}>
-                  {hoveredPerson.facebook_handle ? (
-                    <p>{hoveredPerson.facebook_handle}</p>
-                  ) : (
-                    <em className="opacity-50">None</em>
-                  )}
-                </InformationLine>
-
-                <InformationLine label="Instagram" icon={InstagramLogoIcon}>
-                  {hoveredPerson.instagram ? (
-                    <p>{hoveredPerson.instagram}</p>
-                  ) : (
-                    <em className="opacity-50">None</em>
-                  )}
-                </InformationLine>
+                <button
+                  type="button"
+                  onClick={() => setPeopleSearch("")}
+                  className="cursor-pointer opacity-50 hover:text-red-400 hover:opacity-100 transition-all duration-100"
+                >
+                  <XCircleIcon size={20} />
+                </button>
               </div>
 
-              <div>
-                <em className="font-semibold opacity-50">
-                  TODO: Add an image related to this person. Show 1-3 images.
-                </em>
+              <div className="max-h-64 overflow-y-scroll flex flex-wrap gap-2 pb-4">
+                <FilePeopleAddButton
+                  setImages={setImages}
+                  selectedIndex={selectedIndex}
+                  setPeople={setPeople}
+                  peopleSearch={peopleSearch}
+                  unresolvedPeople={selectedImage.unresolvedPeople}
+                />
+
+                {selectedImage.people.map((person: People) => (
+                  <div
+                    key={person.id}
+                    onClick={() => setSelectedPersonId(person.id)}
+                    className={`button border text-white border-invisible 
+			${Categories[selectedImage.category - 1].background}
+			hover:italic
+			`}
+                  >
+                    <p>{person.facebook || person.instagram}</p>
+                  </div>
+                ))}
+
+                {filteredPeople.map((person: People) => (
+                  <div
+                    key={person.id}
+                    onClick={() => setSelectedPersonId(person.id)}
+                    className={`button border 
+			${Categories[selectedImage.category - 1].border_hover} 
+			${selectedPersonId == person.id ? Categories[selectedImage.category - 1].border : "border-gray-200"}
+			`}
+                  >
+                    <p>{person.facebook || person.instagram}</p>
+                  </div>
+                ))}
               </div>
             </div>
-          ) : (
-            <em className="opacity-50">
-              Hover a name to reveal information...
-            </em>
-          )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

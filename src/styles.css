@@ -19,7 +19,7 @@ body {
 }
 
 @utility section-box {
-	@apply h-full bg-white border border-gray-200 p-4 rounded-xl
+	@apply h-full bg-white border border-gray-200 p-4 rounded-xl shadow-xs
 }
 
 @utility button {
@@ -32,4 +32,23 @@ body {
 
 @utility field {
 	@apply bg-white border border-gray-200 rounded-xl focus:outline-1 py-2 px-4
+}
+
+/* Tables */
+.images-table th,
+.images-table td {
+	@apply border border-gray-200 text-center px-4 py-2
+}
+
+.images-table th {
+	@apply py-4
+}
+
+.images-table th div,
+.images-table td div {
+	@apply w-full flex items-center justify-center gap-4
+}
+
+.images-table p {
+	@apply text-wrap
 }

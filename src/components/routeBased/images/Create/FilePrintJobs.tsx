@@ -2,18 +2,11 @@ import { Categories } from "#/constants/categories";
 import { people } from "#/data/people";
 import type { ImportedImageData } from "#/types/Image";
 import type { People } from "#/types/People";
-import type { PrintLab } from "#/types/Prints";
 import {
   ArrowCounterClockwiseIcon,
   QuestionMarkIcon,
 } from "@phosphor-icons/react";
-
-type Props = {
-  selectedImage: ImportedImageData;
-  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>;
-  selectedIndex: number;
-  className?: string;
-};
+import { printLabs } from "#/data/prints";
 
 type DateFieldProps = {
   id: string;
@@ -38,7 +31,7 @@ function DateField({
         {label}
       </label>
 
-      <div className="border border-gray-200 px-4 py-2 rounded-xl flex flex-row gap-4">
+      <div className="border border-gray-200 px-4 py-2 rounded-xl flex flex-row gap-2">
         <button
           type="button"
           className={`border border-gray-200 rounded-full flex justify-center items-center p-2 
@@ -53,18 +46,9 @@ function DateField({
           <ArrowCounterClockwiseIcon size={18} />
         </button>
 
-        <input
-          type="datetime-local"
-          id={id}
-          className={`min-w-0 flex-1 ${disabled ? "opacity-25" : ""}`}
-          value={value ?? ""}
-          disabled={disabled}
-          onChange={(event) => onChange(event.target.value || null)}
-        />
-
         <button
           type="button"
-          className={`border border-gray-200 rounded-full flex justify-center items-center p-2 
+          className={`border border-gray-200 rounded-full flex justify-center items-center p-2 mr-2
 	      ${
           disabled
             ? `opacity-25 cursor-auto`
@@ -75,10 +59,26 @@ function DateField({
         >
           <QuestionMarkIcon size={18} />
         </button>
+
+        <input
+          type="datetime-local"
+          id={id}
+          className={`min-w-0 flex-1 ${disabled ? "opacity-25" : ""}`}
+          value={value ?? ""}
+          disabled={disabled}
+          onChange={(event) => onChange(event.target.value || null)}
+        />
       </div>
     </div>
   );
 }
+
+type Props = {
+  selectedImage: ImportedImageData;
+  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>;
+  selectedIndex: number;
+  className?: string;
+};
 
 export default function FilePrintJobs({
   selectedImage,
@@ -86,12 +86,6 @@ export default function FilePrintJobs({
   selectedIndex,
   className,
 }: Props) {
-  const printLabs: PrintLab[] = [
-    { id: 1, name: "Milk tea Cosplay Shop" },
-    { id: 2, name: "Hakune Cos" },
-    { id: 3, name: "MuffinChoco" },
-  ];
-
   const validPeople = selectedImage.people.filter((person: People) =>
     people.some((dbPerson: People) => dbPerson.id === person.id),
   );
@@ -111,8 +105,9 @@ export default function FilePrintJobs({
                 ...image.printJobs,
                 {
                   personId,
+                  printLabId: 1,
                   size: "4x6",
-                  paperType: "Satin",
+                  paperType: "Matte",
                   sentToLabAt: null,
                   recievedFromLabAt: null,
                   deliveredAt: null,
@@ -166,7 +161,7 @@ export default function FilePrintJobs({
     );
   }
   return (
-    <section className={`section-box ${className ?? ""}`}>
+    <section className={`section-box ${className}`}>
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold">Print jobs</h1>
         {selectedImage.people.length > 0 ? (
@@ -207,8 +202,8 @@ export default function FilePrintJobs({
                     {person.facebook || person.instagram}
                   </h2>
 
-                  <div className="flex flex-row flex-wrap gap-4">
-                    <div className="w-full min-w-0 flex-1 flex flex-col gap-2">
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="col-span-1 w-full min-w-0 flex-1 flex flex-col gap-2">
                       <label htmlFor={`print-lab-${person.id}`}>
                         Print lab
                       </label>
@@ -235,7 +230,7 @@ export default function FilePrintJobs({
                       </select>
                     </div>
 
-                    <div className="w-full min-w-0 flex-1 flex flex-col gap-2">
+                    <div className="col-span-1 w-full min-w-0 flex-1 flex flex-col gap-2">
                       <label htmlFor={`paper-size-${person.id}`}>Size</label>
 
                       <select
@@ -253,7 +248,7 @@ export default function FilePrintJobs({
                       </select>
                     </div>
 
-                    <div className="w-full min-w-0 flex-1 flex flex-col gap-2">
+                    <div className="col-span-1 w-full min-w-0 flex-1 flex flex-col gap-2">
                       <label htmlFor={`paper-type-${person.id}`}>
                         Paper type
                       </label>
@@ -277,7 +272,7 @@ export default function FilePrintJobs({
                     </div>
                   </div>
 
-                  <div className="flex flex-row flex-wrap gap-4">
+                  <div className="grid grid-cols-2 gap-4">
                     <DateField
                       id={`sent-to-lab-${person.id}`}
                       label="Sent to lab at"

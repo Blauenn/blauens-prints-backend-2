@@ -11,6 +11,6 @@ export type PrintJob = {
   size: string;
   paperType: string;
   sentToLabAt: string | null;
-  recievedFromLabAt: string | null;
+  receivedFromLabAt: string | null;
   deliveredAt: string | null;
 };

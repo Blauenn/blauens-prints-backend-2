@@ -3,6 +3,14 @@ import { db } from "#/db";
 import { images, printJobs } from "../../drizzle/schema";
 import type { ImportedImageData } from "#/types/Image";
 
+// SELECT
+export const getImagesFromDB = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  return await db.select().from(images);
+});
+
+// INSERT
 export const uploadImageToDB = createServerFn({
   method: "POST",
 }).handler(async ({ data }: { data: ImportedImageData }) => {
@@ -22,7 +30,7 @@ export const uploadImageToDB = createServerFn({
     aperture: data.aperture,
     shotFocalLength: data.shotFocalLength,
     flash: data.flash,
-    keywords: data.keywords,
+    keywords: data.newKeywords,
     datetimeOriginal: data.newDate?.toISOString(),
   };
 
@@ -34,16 +42,18 @@ export const uploadImageToDB = createServerFn({
 
     if (data.printJobs.length > 0) {
       await transaction.insert(printJobs).values(
-        data.printJobs.map((job) => ({
-          imageId: insertedImage.id,
-          personId: job.personId,
-          printLabId: job.printLabId ?? null,
-          size: job.size,
-          paperType: job.paperType,
-          sentToLabAt: job.sentToLabAt,
-          receivedFromLabAt: job.recievedFromLabAt,
-          deliveredAt: job.deliveredAt,
-        })),
+        data.printJobs.map((job) => {
+          return {
+            imageId: insertedImage.id,
+            personId: job.personId,
+            printLabId: job.printLabId ?? null,
+            size: job.size,
+            paperType: job.paperType,
+            sentToLabAt: job.sentToLabAt,
+            receivedFromLabAt: job.receivedFromLabAt,
+            deliveredAt: job.deliveredAt,
+          };
+        }),
       );
     }
 

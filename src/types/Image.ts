@@ -1,3 +1,4 @@
+import type { images } from "../../drizzle/schema";
 import type { People } from "./People";
 import type { PrintJob } from "./Prints";
 
@@ -28,3 +29,5 @@ export type ImportedImageData = {
   keywords: string[];
   newKeywords: string[];
 };
+
+export type ImageRecord = typeof images.$inferSelect;
