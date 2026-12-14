@@ -2,10 +2,12 @@ import { formatShutterSpeed } from "#/functions/numbers";
 import type { ImportedImageData } from "#/types/Image";
 import {
   ApertureIcon,
+  CameraIcon,
   CaretDownIcon,
   CaretUpIcon,
   ClockCounterClockwiseIcon,
   ClockIcon,
+  CopyrightIcon,
   FrameCornersIcon,
   LightbulbIcon,
   LightningIcon,
@@ -62,6 +64,16 @@ export default function FileTechnicalInformation({
       icon: selectedImage.flash ? LightningIcon : LightningSlashIcon,
       label: "Flash",
       value: selectedImage.flash ? "Fired" : "Did not fire",
+    },
+    {
+      icon: CameraIcon,
+      label: "Photographer",
+      value: selectedImage.photographer,
+    },
+    {
+      icon: CopyrightIcon,
+      label: "Copyright",
+      value: selectedImage.copyright,
     },
   ];
 

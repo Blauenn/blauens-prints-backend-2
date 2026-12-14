@@ -1,5 +1,5 @@
+import { cameraBrandColors } from "#/constants/cameras";
 import type { ImportedImageData } from "#/types/Image";
-import type { People } from "#/types/People";
 import { resolvePeople } from "./exif";
 
 type RemoveSelectedImage = {
@@ -73,4 +73,14 @@ export function updateSelectedImage(
       index === selectedIndex ? { ...image, [field]: value } : image,
     ),
   );
+}
+
+export function getCameraBrandColor(cameraMake: string) {
+  const make = cameraMake.toLowerCase();
+
+  const brand = Object.entries(cameraBrandColors).find(([brand]) =>
+    make.includes(brand),
+  );
+
+  return brand ? brand[1] : "text-gray-400";
 }

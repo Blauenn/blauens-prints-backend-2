@@ -33,21 +33,31 @@ export default function FilePeople({
     (person) => person.id === selectedPersonId,
   );
 
-  const filteredPeople = people.filter((person) => {
-    const matchesSearch = (
-      person.facebook ||
-      person.facebookHandle ||
-      person.instagram
-    )
-      .toLowerCase()
-      .includes(peopleSearch.toLowerCase());
+  const filteredPeople = people
+    .filter((person) => {
+      const search = peopleSearch.toLowerCase();
 
-    const isSelected = selectedImage.people.some(
-      (selected) => selected.id === person.id,
-    );
+      const name = (
+        person.facebook ||
+        person.facebookHandle ||
+        person.instagram ||
+        ""
+      ).toLowerCase();
 
-    return matchesSearch && !isSelected;
-  });
+      const matchesSearch = name.includes(search);
+
+      const isSelected = selectedImage.people.some(
+        (selected) => selected.id === person.id,
+      );
+
+      return matchesSearch && !isSelected;
+    })
+    .toSorted((a, b) => {
+      const nameA = a.facebook || a.facebookHandle || a.instagram || "";
+      const nameB = b.facebook || b.facebookHandle || b.instagram || "";
+
+      return nameA.localeCompare(nameB);
+    });
 
   return (
     <div className={`flex flex-row gap-4 ${className}`}>

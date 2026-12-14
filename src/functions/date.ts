@@ -1,4 +1,4 @@
-export function convertToThailandTime(dateTime: string) {
+export function convertToLocalTime(dateTime: string) {
   const [datePart, timePart] = dateTime.split(" ");
   const [year, month, day] = datePart.split("-").map(Number);
   const [hours, minutes, seconds] = timePart.split(":").map(Number);

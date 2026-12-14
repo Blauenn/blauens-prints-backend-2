@@ -2,7 +2,7 @@ export const Categories = [
   {
     id: 1,
     name: "Wiwi",
-    name_short: "Wiwi",
+    name_short: "W",
     color: "text-purple-400",
     color_hover: "hover:text-purple-400",
     background: "bg-purple-400",
@@ -44,7 +44,7 @@ export const Categories = [
   {
     id: 4,
     name: "Random",
-    name_short: "Random",
+    name_short: "R",
     color: "text-blue-400",
     color_hover: "hover:text-blue-400",
     background: "bg-blue-400",

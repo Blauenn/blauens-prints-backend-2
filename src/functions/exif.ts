@@ -52,6 +52,8 @@ export async function parseImage(file: File): Promise<ImportedImageData> {
     image.unresolvedPeople = peoplePlain;
     image.keywords = exif?.subject ?? [];
     image.newKeywords = exif?.subject ?? [];
+    image.photographer = exif?.Creator ?? exif?.Artist ?? "";
+    image.copyright = exif?.Rights ?? exif?.Copyright ?? "";
 
     resolvePeople(image.unresolvedPeople, image.people);
 

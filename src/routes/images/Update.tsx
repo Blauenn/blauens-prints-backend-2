@@ -1,6 +1,7 @@
 import { Categories } from "#/constants/categories";
 import { getImages, images as imageData } from "#/data/images";
-import { convertToThailandTime } from "#/functions/date";
+import { convertToLocalTime } from "#/functions/date";
+import { getCameraBrandColor } from "#/functions/images";
 import { formatShutterSpeed } from "#/functions/numbers";
 import type { ImageRecord } from "#/types/Image";
 import {
@@ -31,6 +32,10 @@ export const Route = createFileRoute("/images/update")({
 function RouteComponent() {
   const [images, setImages] = useState<ImageRecord[]>([]);
   const [imageSearch, setImageSearch] = useState<string>("");
+
+  const filteredImages = images.toSorted((a, b) => {
+    return a.id - b.id;
+  });
 
   useEffect(() => {
     async function loadImages() {
@@ -78,12 +83,12 @@ function RouteComponent() {
               {/* Image ID (DB) */}
               <th className="w-14">
                 <div>
-                  <HashIcon size={20} />
+                  <HashIcon size={20} weight="bold" />
                 </div>
               </th>
 
               {/* Image thumbnail */}
-              <th className="w-20">
+              <th className="w-32">
                 <div>
                   <ImageIcon size={20} weight="duotone" />
                 </div>
@@ -136,21 +141,18 @@ function RouteComponent() {
           </thead>
 
           <tbody>
-            {images.map((image) => {
-              const date = convertToThailandTime(image.datetimeOriginal);
+            {filteredImages.map((image) => {
+              const date = convertToLocalTime(image.datetimeOriginal);
 
               return (
                 <tr key={image.id}>
                   {/* Image ID (DB) */}
-                  <td className="text-end">{image.id}</td>
+                  <td className="text-end font-semibold">{image.id}</td>
 
                   {/* Image thumbnail */}
                   <td>
                     {image.thumbnailUrl ? (
-                      <img
-                        className="w-16 rounded-md"
-                        src={image.thumbnailUrl}
-                      />
+                      <img className="rounded-md" src={image.thumbnailUrl} />
                     ) : (
                       <p className="text-xs opacity-50">No image</p>
                     )}
@@ -168,7 +170,11 @@ function RouteComponent() {
 
                   {/* Camera + lens information */}
                   <td>
-                    <p className="text-start mb-1">
+                    <p
+                      className={`text-start font-semibold mb-1
+			${getCameraBrandColor(image.cameraName)}
+			`}
+                    >
                       {image.cameraName} {image.cameraModel}
                     </p>
                     <p className="text-start text-sm opacity-50">

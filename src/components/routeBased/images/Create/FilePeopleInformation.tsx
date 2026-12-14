@@ -81,6 +81,7 @@ export default function FilePeopleInformation({
       console.error("Failed to update person:", error);
     }
   }
+
   return (
     <section
       className={`relative basis-2/5 self-stretch section-box h-full flex flex-col gap-4 

@@ -28,6 +28,8 @@ export type ImportedImageData = {
   printJobs: PrintJob[];
   keywords: string[];
   newKeywords: string[];
+  photographer: string;
+  copyright: string;
 };
 
 export type ImageRecord = typeof images.$inferSelect;

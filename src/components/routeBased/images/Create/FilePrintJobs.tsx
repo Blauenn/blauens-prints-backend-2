@@ -106,9 +106,9 @@ export default function FilePrintJobs({
                 ...image.printJobs,
                 {
                   personId,
-                  printLabId: 1,
+                  printLabId: 3,
                   size: "4x6",
-                  paperType: "Matte",
+                  paperType: "Satin",
                   sentToLabAt: null,
                   receivedFromLabAt: null,
                   deliveredAt: null,

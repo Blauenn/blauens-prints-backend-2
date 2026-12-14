@@ -221,7 +221,7 @@ export default function FileSelector({
                 selectedIndex == index
                   ? `${Categories[image.category - 1].background_soft} shadow-sm border-invisible`
                   : "hover:bg-gray-200 bg-white"
-              } h-auto flex flex-col items-center justify-between p-2 border border-gray-200 rounded-xl transition-all duration-100`}
+              } h-auto flex flex-col items-center justify-between border border-gray-200 rounded-xl transition-all duration-100`}
             >
               <div className="h-full flex items-center justify-center mb-2">
                 <img
@@ -229,9 +229,11 @@ export default function FileSelector({
                   className="rounded-md shadow-sm"
                 />
               </div>
-              <p className="w-full text-xs font-semibold md:font-normal md:text-[12px] truncate text-center">
-                {image.fileName}
-              </p>
+              <div className="pb-1.5">
+                <p className="w-full text-[11px] font-semibold md:font-normal truncate text-center">
+                  {image.fileName}
+                </p>
+              </div>
             </div>
           ))
         ) : (
