@@ -1,38 +1,42 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
-* {
-	box-sizing: border-box;
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: Inter, system-ui, Avenir, Helvetica, Arial,
+		"Noto Sans Thai Looped", sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+
+	--color-background: #171329;
+	--color-surface: #26203B;
+
+	--color-primary: #F3459E;
+	--color-secondary: #4338CA;
+	--color-highlight: #FFB38F;
+	--color-accent: #49D9D0;
+
+	--color-foreground: #FFF4EF;
 }
 
-html,
-body,
-#app {
-	min-height: 100%;
+@utility scale-102 {
+	scale: 102%;
 }
 
+/* Grid background */
 body {
-	margin: 0;
+	background-color: #FFF4EF;
+
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
+			transparent 1px),
+		linear-gradient(90deg,
+			color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
+			transparent 1px);
+
+	background-size: 24px 24px;
 }
 
-@utility border-invisible {
-	border-color: rgba(0, 0, 0, 0);
-}
-
-@utility section-box {
-	@apply h-full bg-white border border-gray-200 p-4 rounded-xl shadow-xs
-}
-
-@utility button {
-	@apply cursor-pointer py-2 px-4 rounded-xl transition-all duration-100
-}
-
-@utility button-icon {
-	@apply cursor-pointer opacity-50 hover:opacity-100 group-hover:opacity-100 transition-all duration-100
-}
-
-@utility field {
-	@apply bg-white border border-gray-200 rounded-xl focus:outline-1 py-2 px-4
-}
 
 /* Tables */
 .images-table th,

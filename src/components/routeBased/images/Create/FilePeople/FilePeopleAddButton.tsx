@@ -1,16 +1,16 @@
-import { PlusCircleIcon } from "@phosphor-icons/react";
-import { useState, type SetStateAction } from "react";
-import FilePeopleAddButtonField from "./FilePeopleAddButtonField";
-import type { ImportedImageData } from "#/types/Image";
-import type { People } from "#/types/People";
+import { PlusCircleIcon } from "@phosphor-icons/react"
+import { useState, type SetStateAction } from "react"
+import FilePeopleAddButtonField from "./FilePeopleAddButtonField"
+import type { ImportedImageData } from "#/types/Image"
+import type { People } from "#/types/People"
 
 type Props = {
-  setImages: React.Dispatch<SetStateAction<ImportedImageData[]>>;
-  selectedIndex: number;
-  setPeople: React.Dispatch<SetStateAction<People[]>>;
-  peopleSearch: string;
-  unresolvedPeople: string[];
-};
+  setImages: React.Dispatch<SetStateAction<ImportedImageData[]>>
+  selectedIndex: number
+  setPeople: React.Dispatch<SetStateAction<People[]>>
+  peopleSearch: string
+  unresolvedPeople: string[]
+}
 
 export default function FilePeopleAddButton({
   setImages,
@@ -19,7 +19,7 @@ export default function FilePeopleAddButton({
   peopleSearch,
   unresolvedPeople,
 }: Props) {
-  const [addingPerson, setAddingPerson] = useState(false);
+  const [addingPerson, setAddingPerson] = useState(false)
 
   return (
     <div>
@@ -40,12 +40,12 @@ export default function FilePeopleAddButton({
       ) : !addingPerson ? (
         <div
           onClick={() => {
-            setAddingPerson(true);
+            setAddingPerson(true)
           }}
-          className="button flex flex-row gap-2 justify-start items-center border border-gray-200 hover:text-green-400 hover:border-green-400 group"
+          className="flex flex-row items-center gap-2 bg-foreground hover:bg-foreground/75 text-surface rounded-md px-3 py-1.5 transition-all duration-200 cursor-pointer"
         >
-          <PlusCircleIcon size={22} weight="duotone" className="button-icon" />
-          <p className="italic">Add person</p>
+          <PlusCircleIcon weight="duotone" className="text-xl" />
+          <p className="text-[14px]">Add person</p>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
@@ -59,5 +59,5 @@ export default function FilePeopleAddButton({
         </div>
       )}
     </div>
-  );
+  )
 }

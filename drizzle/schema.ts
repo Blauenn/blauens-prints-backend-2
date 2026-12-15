@@ -11,7 +11,6 @@ import {
   boolean,
   text,
 } from "drizzle-orm/pg-core";
-import { sql } from "drizzle-orm";
 
 export const printLabs = pgTable(
   "print_labs",
@@ -27,6 +26,20 @@ export const categories = pgTable("categories", {
   name: varchar({ length: 64 }).notNull(),
 });
 
+export const people = pgTable(
+  "people",
+  {
+    id: serial().primaryKey().notNull(),
+    facebook: varchar({ length: 255 }),
+    facebookHandle: varchar("facebook_handle", { length: 64 }),
+    instagram: varchar({ length: 64 }),
+  },
+  (table) => [
+    unique("people_facebook_handle_unique").on(table.facebookHandle),
+    unique("people_instagram_unique").on(table.instagram),
+  ],
+);
+
 export const printJobs = pgTable(
   "print_jobs",
   {
@@ -39,6 +52,7 @@ export const printJobs = pgTable(
     sentToLabAt: timestamp("sent_to_lab_at", { mode: "string" }),
     receivedFromLabAt: timestamp("received_from_lab_at", { mode: "string" }),
     deliveredAt: timestamp("delivered_at", { mode: "string" }),
+    deliveredTo: integer("delivered_to"),
   },
   (table) => [
     foreignKey({
@@ -56,20 +70,11 @@ export const printJobs = pgTable(
       foreignColumns: [printLabs.id],
       name: "print_jobs_print_lab_id_print_labs_id_fk",
     }),
-  ],
-);
-
-export const people = pgTable(
-  "people",
-  {
-    id: serial().primaryKey().notNull(),
-    facebook: varchar({ length: 255 }),
-    facebookHandle: varchar("facebook_handle", { length: 64 }),
-    instagram: varchar({ length: 64 }),
-  },
-  (table) => [
-    unique("people_facebook_handle_unique").on(table.facebookHandle),
-    unique("people_instagram_unique").on(table.instagram),
+    foreignKey({
+      columns: [table.deliveredTo],
+      foreignColumns: [people.id],
+      name: "print_jobs_delivered_to_fkey",
+    }),
   ],
 );
 
@@ -94,6 +99,8 @@ export const images = pgTable(
     flash: boolean(),
     datetimeOriginal: timestamp("datetime_original", { mode: "string" }),
     keywords: text().array(),
+    photographer: varchar({ length: 64 }),
+    copyright: varchar({ length: 64 }),
   },
   (table) => [
     foreignKey({

@@ -1,14 +1,15 @@
-import { Categories } from "#/constants/categories";
-import { updateSelectedImage } from "#/functions/images";
-import type { ImportedImageData } from "#/types/Image";
-import { ArchiveIcon, CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
+import { Categories } from "#/constants/categories"
+import { updateSelectedImage } from "#/functions/images"
+import type { ImportedImageData } from "#/types/Image"
+import { ArchiveIcon, CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react"
+import { CreateSectionHeader } from "../ui/CreateSectionHeader"
 
 type Props = {
-  selectedImage: ImportedImageData;
-  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>;
-  selectedIndex: number;
-  className?: string;
-};
+  selectedImage: ImportedImageData
+  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>
+  selectedIndex: number
+  className?: string
+}
 
 export default function FileCategory({
   selectedImage,
@@ -17,33 +18,27 @@ export default function FileCategory({
   className,
 }: Props) {
   function handleCategoryChange(event: React.ChangeEvent<HTMLInputElement>) {
-    const categoryId = Number(event.target.value);
+    const categoryId = Number(event.target.value)
 
     setImages((current) =>
       current.map((image, index) =>
         index === selectedIndex ? { ...image, category: categoryId } : image,
       ),
-    );
+    )
   }
 
   return (
-    <section className={`section-box flex gap-8 ${className}`}>
+    <section
+      className={`flex gap-8 bg-surface text-foreground rounded-md p-4 ${className}`}
+    >
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <ArchiveIcon size={32} weight="duotone" />
-          <h1 className="text-xl font-bold">Category</h1>
-        </div>
+        <CreateSectionHeader icon={ArchiveIcon} label="Category" />
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 bg-foreground/10 rounded-md p-3">
           {Categories.map((category) => (
             <label
               key={category.id}
-              className={`button border border-gray-200 hover:border-invisible hover:text-white
-		  ${category.background_hover}
-		  ${
-        selectedImage.category === category.id &&
-        `text-white border-invisible ${category.background}`
-      }`}
+              className="text-[14px] text-primary bg-foreground hover:bg-foreground/75 rounded-md px-3 py-1.5 transition-all duration-200 cursor-pointer"
             >
               <input
                 type="radio"
@@ -58,7 +53,7 @@ export default function FileCategory({
           ))}
         </div>
 
-        <div className="flex-1 flex justify-between items-center gap-4 border border-gray-200 p-4 rounded-xl">
+        <div className="flex justify-between items-center gap-4 bg-foreground/10 rounded-md p-3">
           <div className="translate-y-1 flex flex-col">
             <CaretUpIcon
               onClick={() =>
@@ -71,8 +66,7 @@ export default function FileCategory({
               }
               size={36}
               weight="duotone"
-              className={`opacity-50 hover:opacity-100 cursor-pointer transition-all duration-100
-		  ${Categories[selectedImage.category - 1].color_hover}`}
+              className="opacity-90 hover:opacity-70 transition-all duration-200 cursor-pointer"
             />
             <CaretDownIcon
               onClick={() =>
@@ -85,12 +79,12 @@ export default function FileCategory({
               }
               size={36}
               weight="duotone"
-              className={`opacity-50 hover:opacity-100 -translate-y-2 cursor-pointer transition-all duration-100 ${Categories[selectedImage.category - 1].color_hover} `}
+              className="-translate-y-2 opacity-90 hover:opacity-70 transition-all duration-200 cursor-pointer"
             />
           </div>
 
           <h2
-            className={`text-6xl tracking-widest font-bold text-end 
+            className={`text-6xl tracking-widest font-black text-end 
 		  ${Categories[selectedImage.category - 1].color}`}
           >
             {selectedImage.number}
@@ -98,5 +92,5 @@ export default function FileCategory({
         </div>
       </div>
     </section>
-  );
+  )
 }

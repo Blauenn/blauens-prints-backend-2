@@ -1,9 +1,9 @@
-import { Categories } from "#/constants/categories";
-import { getImages, images as imageData } from "#/data/images";
-import { convertToLocalTime } from "#/functions/date";
-import { getCameraBrandColor } from "#/functions/images";
-import { formatShutterSpeed } from "#/functions/numbers";
-import type { ImageRecord } from "#/types/Image";
+import { Categories } from "#/constants/categories"
+import { getImages, images as imageData } from "#/data/images"
+import { convertToLocalTime } from "#/functions/date"
+import { getCameraBrandColor } from "#/functions/images"
+import { formatShutterSpeed } from "#/functions/numbers"
+import type { ImageRecord } from "#/types/Image"
 import {
   ArchiveIcon,
   BookBookmarkIcon,
@@ -21,30 +21,30 @@ import {
   SlidersIcon,
   TrashIcon,
   XCircleIcon,
-} from "@phosphor-icons/react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+} from "@phosphor-icons/react"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 
 export const Route = createFileRoute("/images/update")({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
-  const [images, setImages] = useState<ImageRecord[]>([]);
-  const [imageSearch, setImageSearch] = useState<string>("");
+  const [images, setImages] = useState<ImageRecord[]>([])
+  const [imageSearch, setImageSearch] = useState<string>("")
 
   const filteredImages = images.toSorted((a, b) => {
-    return a.id - b.id;
-  });
+    return a.id - b.id
+  })
 
   useEffect(() => {
     async function loadImages() {
-      await getImages();
-      setImages([...imageData]);
+      await getImages()
+      setImages([...imageData])
     }
 
-    loadImages();
-  }, []);
+    loadImages()
+  }, [])
 
   return (
     <div className="p-8">
@@ -63,7 +63,7 @@ function RouteComponent() {
             placeholder="Search images..."
             value={imageSearch}
             onChange={(event) => {
-              setImageSearch(event.target.value);
+              setImageSearch(event.target.value)
             }}
             className="flex-1 outline-none"
           />
@@ -142,7 +142,7 @@ function RouteComponent() {
 
           <tbody>
             {filteredImages.map((image) => {
-              const date = convertToLocalTime(image.datetimeOriginal);
+              const date = convertToLocalTime(image.datetimeOriginal)
 
               return (
                 <tr key={image.id}>
@@ -257,11 +257,11 @@ function RouteComponent() {
                     </div>
                   </td>
                 </tr>
-              );
+              )
             })}
           </tbody>
         </table>
       </div>
     </div>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { formatShutterSpeed } from "#/functions/numbers";
-import type { ImportedImageData } from "#/types/Image";
+import { formatShutterSpeed } from "#/functions/numbers"
+import type { ImportedImageData } from "#/types/Image"
 import {
   ApertureIcon,
   CameraIcon,
@@ -14,15 +14,16 @@ import {
   LightningSlashIcon,
   MountainsIcon,
   TimerIcon,
-} from "@phosphor-icons/react";
-import InformationLine from "./InformationLine";
+} from "@phosphor-icons/react"
+import InformationLine from "./InformationLine"
+import { useImagePreviewUrls } from "#/hooks/images/useImagePreviewUrls"
 
 type Props = {
-  selectedImage: ImportedImageData;
-  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>;
-  selectedIndex: number;
-  className?: string;
-};
+  selectedImage: ImportedImageData | null
+  setImages: React.Dispatch<React.SetStateAction<ImportedImageData[]>>
+  selectedIndex: number
+  className?: string
+}
 
 export default function FileTechnicalInformation({
   selectedImage,
@@ -30,35 +31,39 @@ export default function FileTechnicalInformation({
   selectedIndex,
   className,
 }: Props) {
+  if (!selectedImage) return null
+
+  const [imageUrl] = useImagePreviewUrls(
+    selectedImage.imageUrl ? [] : [selectedImage.file],
+  )
+
   const staticDisplayValues = [
     {
-      icon: FrameCornersIcon,
-      label: "Resolution",
-      value: `${selectedImage.width}x${selectedImage.height}`,
+      icon: LightbulbIcon,
+      label: "Sensitivity",
+      value:
+        selectedImage.iso != null
+          ? `ISO ${String(selectedImage.iso)}`
+          : undefined,
+    },
+    {
+      icon: TimerIcon,
+      label: "Shutter",
+      value: selectedImage.exposureTime
+        ? `${formatShutterSpeed(Number(selectedImage.exposureTime))}s`
+        : undefined,
+    },
+    {
+      icon: ApertureIcon,
+      label: "Aperture",
+      value: selectedImage.aperture ? `f/${selectedImage.aperture}` : undefined,
     },
     {
       icon: MountainsIcon,
       label: "Focal length",
       value: selectedImage.shotFocalLength
         ? `${selectedImage.shotFocalLength}mm`
-        : "undefined",
-    },
-    {
-      icon: LightbulbIcon,
-      label: "ISO",
-      value: String(selectedImage.iso),
-    },
-    {
-      icon: ApertureIcon,
-      label: "Aperture",
-      value: selectedImage.aperture
-        ? `f/${selectedImage.aperture}`
-        : "undefined",
-    },
-    {
-      icon: TimerIcon,
-      label: "Shutter",
-      value: formatShutterSpeed(Number(selectedImage.exposureTime)) + "s",
+        : undefined,
     },
     {
       icon: selectedImage.flash ? LightningIcon : LightningSlashIcon,
@@ -66,108 +71,128 @@ export default function FileTechnicalInformation({
       value: selectedImage.flash ? "Fired" : "Did not fire",
     },
     {
+      icon: FrameCornersIcon,
+      label: "Size",
+      value: `${selectedImage.width}x${selectedImage.height}`,
+    },
+    {
       icon: CameraIcon,
       label: "Photographer",
-      value: selectedImage.photographer,
+      value: selectedImage.photographer || undefined,
     },
     {
       icon: CopyrightIcon,
       label: "Copyright",
-      value: selectedImage.copyright,
+      value: selectedImage.copyright || undefined,
     },
-  ];
+  ]
 
   const dateDifference =
-    (selectedImage.newDate - selectedImage.dateTimeOriginal) / 3600000;
+    selectedImage?.newDate && selectedImage.dateTimeOriginal
+      ? (selectedImage.newDate.getTime() -
+          selectedImage.dateTimeOriginal.getTime()) /
+        3600000
+      : null
 
   function adjustDateTime(hours: number) {
     setImages((current) =>
       current.map((image, index) => {
-        if (index !== selectedIndex) return image;
+        if (index !== selectedIndex) return image
 
         if (hours === 0) {
           return {
             ...image,
             newDate: image.dateTimeOriginal,
-          };
+          }
         }
 
-        const newDate = new Date(image.newDate);
-        newDate.setHours(newDate.getHours() + hours);
+        if (!image.newDate) return image
+
+        const newDate = new Date(image.newDate)
+        newDate.setTime(newDate.getTime() + hours * 3600000)
 
         return {
           ...image,
           newDate,
-        };
+        }
       }),
-    );
+    )
   }
 
-  let horizontalImage = false;
-  if (selectedImage?.width > selectedImage?.height) {
-    horizontalImage = true;
-  }
+  const verticalImage =
+    (selectedImage?.height ?? 0) > (selectedImage?.width ?? 0)
 
   return (
     <section
-      className={`section-box flex flex-row gap-8 items-start ${className}`}
+      className={`flex flex-row items-start gap-6 rounded-md bg-surface p-4 text-foreground ${className ?? ""}`}
     >
-      <img
-        src={
-          selectedImage.imageUrl
-            ? selectedImage.imageUrl
-            : URL.createObjectURL(selectedImage.file)
-        }
-        className={`w-full rounded-xl shadow-md 
-	    ${horizontalImage ? "md:w-[352px]" : "md:w-[256px]"}`}
-      />
+      <div className="basis-[30%]">
+        <img
+          src={selectedImage.imageUrl || imageUrl}
+          alt={selectedImage.fileName}
+          className={`w-full rounded-md ${
+            verticalImage ? "w-full" : "md:w-88"
+          }`}
+        />
+      </div>
 
-      <div className="flex flex-col gap-4 w-full">
+      <div className="basis-[70%] flex w-full flex-col gap-4 py-2">
         <div>
-          <h1 className="text-2xl font-bold mb-2">{selectedImage.fileName}</h1>
+          <h1 className="mb-2 text-2xl font-bold">{selectedImage.fileName}</h1>
           <p className="text-md opacity-50">
             {selectedImage.cameraName} · {selectedImage.cameraModel}
           </p>
           <p className="text-md opacity-50">{selectedImage.lensModel}</p>
         </div>
 
-        <div className="flex flex-col gap-2 mb-2">
+        <div className="mb-2 flex flex-col gap-2">
           <InformationLine icon={ClockIcon} label="Captured date">
             <div className="flex flex-row items-center gap-2">
-              {dateDifference !== 0 &&
-                (dateDifference > 0 ? (
-                  <p className={`font-semibold text-green-400`}>
-                    (+{dateDifference}hr)
-                  </p>
-                ) : (
-                  <p className={`font-semibold text-red-400`}>
-                    ({dateDifference}hr)
-                  </p>
-                ))}
+              {dateDifference !== null && dateDifference !== 0 && (
+                <p
+                  className={`font-semibold ${
+                    dateDifference > 0 ? "text-green-400" : "text-red-400"
+                  }`}
+                >
+                  ({dateDifference > 0 ? "+" : ""}
+                  {dateDifference}hr)
+                </p>
+              )}
+
               <p className="text-right">
-                {selectedImage.newDate?.toLocaleString()}
+                {selectedImage.newDate?.toLocaleString() ?? "No date available"}
               </p>
+
               <div className="flex flex-col items-center">
-                <CaretUpIcon
-                  size={18}
-                  weight="duotone"
-                  className="hover:text-green-400 translate-y-1"
+                <button
+                  type="button"
                   onClick={() => adjustDateTime(12)}
-                />
-                <ClockCounterClockwiseIcon
-                  size={18}
-                  weight="duotone"
-                  className="hover:text-blue-400"
-                  onClick={() => {
-                    adjustDateTime(0);
-                  }}
-                />
-                <CaretDownIcon
-                  size={18}
-                  weight="duotone"
-                  className="hover:text-red-400 -translate-y-1"
+                  aria-label="Add 12 hours"
+                  className="cursor-pointer transition-colors hover:text-green-400"
+                >
+                  <CaretUpIcon weight="duotone" className="text-lg" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => adjustDateTime(0)}
+                  aria-label="Reset captured date"
+                  className="cursor-pointer transition-colors hover:text-blue-400"
+                >
+                  <ClockCounterClockwiseIcon
+                    weight="duotone"
+                    className="text-lg"
+                  />
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => adjustDateTime(-12)}
-                />
+                  aria-label="Subtract 12 hours"
+                  className="cursor-pointer transition-colors hover:text-red-400"
+                >
+                  <CaretDownIcon weight="duotone" className="text-lg" />
+                </button>
               </div>
             </div>
           </InformationLine>
@@ -178,15 +203,13 @@ export default function FileTechnicalInformation({
               key={item.label}
               label={item.label}
             >
-              <p
-                className={item.value == "undefined" ? "opacity-25 italic" : ""}
-              >
-                {item.value}
+              <p className={!item.value ? "italic opacity-25" : ""}>
+                {item.value ?? "undefined"}
               </p>
             </InformationLine>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

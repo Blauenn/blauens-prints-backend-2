@@ -1,48 +1,48 @@
-import FileSelector from "#/components/routeBased/images/create/FileSelector";
-import type { ImportedImageData } from "#/types/Image";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CaretLeftIcon, CloudArrowUpIcon } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
-import FileKeywords from "#/components/routeBased/images/create/FileKeywords";
-import FileImageThumbnailUrls from "#/components/routeBased/images/create/FileImageThumbnailUrls";
-import FileCategory from "#/components/routeBased/images/create/FileCategory";
-import { Categories } from "#/constants/categories";
-import FilePeople from "#/components/routeBased/images/create/FilePeople";
-import { getPeople, people } from "#/data/people";
-import type { People } from "#/types/People";
-import FilePrintJobs from "#/components/routeBased/images/create/FilePrintJobs";
-import { uploadImage } from "#/data/images";
-import FileTechnicalInformation from "#/components/routeBased/images/create/FileTechnicalInformation";
-import { getPrintLabs } from "#/data/prints";
+import type { ImportedImageData } from "#/types/Image"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { CaretLeftIcon, CloudArrowUpIcon } from "@phosphor-icons/react"
+import { useEffect, useState } from "react"
+import FileImageThumbnailUrls from "#/components/routeBased/images/create/FileImageThumbnailUrls"
+import { Categories } from "#/constants/categories"
+import { getPeople, people } from "#/data/people"
+import type { People } from "#/types/People"
+import FilePrintJobs from "#/components/routeBased/images/create/FilePrintJobs"
+import { uploadImage } from "#/data/images"
+import FileTechnicalInformation from "#/components/routeBased/images/create/FileTechnicalInformation"
+import { getPrintLabs } from "#/data/prints"
+import FileSelector from "#/components/routeBased/images/create/FileSelector/FileSelector"
+import FilePeople from "#/components/routeBased/images/create/FilePeople/FilePeople"
+import FileKeywords from "#/components/routeBased/images/create/FileKeywords/FileKeywords"
+import FileCategory from "#/components/routeBased/images/create/FileCategory/FileCategory"
 
 export const Route = createFileRoute("/images/create")({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
-  const [peopleSearch, setPeopleSearch] = useState("");
+  const [peopleSearch, setPeopleSearch] = useState("")
 
-  const [images, setImages] = useState<ImportedImageData[]>([]);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const selectedImage = images[selectedIndex];
+  const [images, setImages] = useState<ImportedImageData[]>([])
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const selectedImage = images[selectedIndex]
 
-  const [peopleData, setPeopleData] = useState<People[]>([]);
+  const [peopleData, setPeopleData] = useState<People[]>([])
 
   useEffect(() => {
     async function loadPeople() {
-      await getPeople();
-      setPeopleData([...people]);
+      await getPeople()
+      setPeopleData([...people])
     }
 
     async function loadPrintLabs() {
-      await getPrintLabs();
+      await getPrintLabs()
     }
 
-    loadPeople();
-    loadPrintLabs();
-  }, []);
+    loadPeople()
+    loadPrintLabs()
+  }, [])
 
-  const [isUploading, setIsUploading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false)
 
   return (
     <div
@@ -59,20 +59,20 @@ function RouteComponent() {
       <div className="flex flex-col gap-4 mt-8">
         <div className="flex gap-4 h-80">
           {selectedImage && (
-            <section className={`h-full shrink-0 section-box`}>
+            <section className={`h-full shrink-0`}>
               <img
                 src={
                   selectedImage.imageUrl
                     ? selectedImage.imageUrl
                     : URL.createObjectURL(selectedImage.file)
                 }
-                className={`block h-full w-auto object-contain rounded-xl shadow-md`}
+                className="h-full w-auto object-contain rounded-md shadow-md"
               />
             </section>
           )}
 
           <FileSelector
-            className={`flex-1 min-w-0 min-h-0 h-full`}
+            className="w-full"
             images={images}
             setImages={setImages}
             selectedIndex={selectedIndex}
@@ -136,20 +136,20 @@ function RouteComponent() {
             <button
               type="button"
               onClick={async () => {
-                if (!selectedImage || isUploading) return;
+                if (!selectedImage || isUploading) return
 
-                setIsUploading(true);
+                setIsUploading(true)
 
                 try {
-                  await uploadImage(selectedImage);
+                  await uploadImage(selectedImage)
 
                   setImages((current) =>
                     current.filter((_, index) => index !== selectedIndex),
-                  );
+                  )
                 } catch (error) {
-                  console.error("Failed to upload image:", error);
+                  console.error("Failed to upload image:", error)
                 } finally {
-                  setIsUploading(false);
+                  setIsUploading(false)
                 }
               }}
               className={`button shadow-xl fixed bottom-6 right-6 z-50 rounded-full p-6 flex gap-4 border border-gray-200 bg-gray-200/50 hover:border-invisible group 
@@ -169,5 +169,5 @@ function RouteComponent() {
         )}
       </div>
     </div>
-  );
+  )
 }
