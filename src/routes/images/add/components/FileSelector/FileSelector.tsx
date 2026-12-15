@@ -71,7 +71,7 @@ export default function FileSelector() {
       onDrop={handleDrop}
       className={`min-h-30 min-w-0 max-w-full w-full flex flex-nowrap items-center ${
         images.length > 0 ? "justify-start" : "justify-center"
-      } gap-2 rounded-md overflow-x-scroll overflow-y-hidden overscroll-x-contain p-2 cursor-pointer transition-all duration-200 ${
+      } gap-2 rounded-md overflow-x-scroll overflow-y-hidden overscroll-x-contain p-2 cursor-pointer transition-all duration-200 no-scrollbar ${
         isDragging
           ? "bg-primary/20 border-2 border-primary"
           : "bg-foreground/10 border-2 border-transparent"
