@@ -20,7 +20,7 @@ export type ImportedImageData = {
   shotFocalLength?: number
   flash: boolean
   dateTimeOriginal?: Date
-  newDate?: Date
+  newDateTimeOriginal?: Date
   unresolvedPeople: string[]
   people: People[]
   printJobs: PrintJob[]

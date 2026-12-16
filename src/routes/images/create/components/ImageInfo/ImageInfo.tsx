@@ -1,5 +1,6 @@
 import { useImageStore } from "../../stores/useImageStore"
 import Categories from "../Categories/Categories"
+import DateTimeAdjuster from "../DateTimeAdjuster/DateTimeAdjuster"
 import Keywords from "../Keywords/Keywords"
 import PeopleSelector from "../PeopleSelector/PeopleSelector"
 import PrintJobs from "../PrintJobs/PrintJobs"
@@ -19,9 +20,12 @@ export default function ImageInfo() {
         <ImageUploadButton />
       </div>
 
-      <div className="flex">
+      <div className="flex gap-4">
         <div className="basis-[30%]">
           <TechnicalInformation />
+        </div>
+        <div className="basis-[30%]">
+          <DateTimeAdjuster />
         </div>
       </div>
 

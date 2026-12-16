@@ -46,7 +46,7 @@ export async function parseImage(
     image.shotFocalLength = exif?.FocalLength
     image.flash = flash
     image.dateTimeOriginal = exif?.DateTimeOriginal
-    image.newDate = exif?.DateTimeOriginal
+    image.newDateTimeOriginal = exif?.DateTimeOriginal
     image.people = []
     image.unresolvedPeople = peoplePlain
     image.keywords = exif?.subject ?? []

@@ -21,6 +21,8 @@ type ImageState = {
   removeKeyword: (keyword: string) => void
   resetKeywords: () => void
 
+  setNewDateTimeOriginal: (date: Date) => void
+
   previousImage: () => void
   nextImage: () => void
 }
@@ -188,6 +190,25 @@ export const useImageStore = create<ImageState>((set) => ({
       images[state.selectedIndex] = {
         ...selectedImage,
         newKeywords: [...selectedImage.keywords],
+      }
+
+      return { images }
+    }),
+
+  // Datetime original
+  setNewDateTimeOriginal: (date) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const images = [...state.images]
+
+      // Adjusting newDateTimeOriginal and not dateTimeOriginal
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        newDateTimeOriginal: date,
       }
 
       return { images }
