@@ -14,7 +14,7 @@ function RouteComponent() {
 
   return (
     <>
-      <nav className="w-full bg-surface text-foreground p-4">
+      <nav className="fixed z-50 w-full bg-surface text-foreground p-4">
         <div className="flex items-center justify-between pt-1 pb-4">
           {/* Header */}
           <h1 className="text-2xl font-semibold">Blauens Prints</h1>
@@ -34,7 +34,9 @@ function RouteComponent() {
       </nav>
 
       <div className="p-6">
-        {selectedIndex != null && imagesLength > 0 && <ImageInfo />}
+        <div className="mt-60">
+          {selectedIndex != null && imagesLength > 0 && <ImageInfo />}
+        </div>
       </div>
     </>
   )

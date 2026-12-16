@@ -8,7 +8,11 @@ import { CreateSectionHeader } from "../ui/CreateSectionHeader"
 import { useImageStore } from "../../stores/useImageStore"
 import DateAdjustButton from "./DateAdjustButton"
 
-export default function DateTimeAdjuster() {
+type Props = {
+  compact?: boolean
+}
+
+export default function DateTimeAdjuster({ compact = false }: Props) {
   // Images
   const selectedImage = useImageStore(
     (state) => state.images[state.selectedIndex!],
@@ -48,35 +52,57 @@ export default function DateTimeAdjuster() {
         className="mb-4"
       />
 
-      {/* Adjusted time + weekday */}
-      <p className="text-xl font-semibold tracking-widest opacity-80 mb-3 ps-1.5">
-        {dateDifference !== 0 && (
-          <>
-            ({dateDifference > 0 ? "+" : ""}
-            {dateDifference}hrs)
-          </>
-        )}{" "}
-        {dateTaken.toLocaleDateString("en-US", { weekday: "long" })}
-      </p>
+      {/* Date and time */}
+      <div className={`flex flex-col ${compact ? "gap-2" : "gap-3"} mb-4`}>
+        {/* Weekday + difference */}
+        <div className="flex items-center justify-between px-1">
+          <p
+            className={`${compact ? "text-sm" : "text-base"} font-semibold opacity-70`}
+          >
+            {dateTaken.toLocaleDateString("en-US", { weekday: "long" })}
+          </p>
 
-      {/* Date */}
-      <div className="bg-foreground/10 rounded-md flex flex-col items-start gap-3 p-4 mb-2">
-        <p className="text-4xl font-semibold tracking-widest">
-          {dateTaken.getFullYear()}.
-          {String(dateTaken.getMonth() + 1).padStart(2, "0")}.
-          {String(dateTaken.getDate()).padStart(2, "0")}
-        </p>
-      </div>
+          {dateDifference !== 0 && (
+            <p className="text-xs font-semibold text-primary">
+              {dateDifference > 0 ? "+" : ""}
+              {dateDifference} hours
+            </p>
+          )}
+        </div>
 
-      {/* Time */}
-      <div className="bg-foreground/10 rounded-md flex items-center gap-3 p-4 mb-4">
-        <p className="text-4xl font-semibold tracking-widest">
-          {dateTaken.toLocaleTimeString("en-GB", { hour12: false })}
-        </p>
+        {/* Date */}
+        <div
+          className={`bg-foreground/10 rounded-md flex flex-col ${compact ? "p-3" : "p-4"}`}
+        >
+          <p
+            className={`${compact ? "text-2xl" : "text-4xl"} font-bold tracking-widest`}
+          >
+            {dateTaken.getFullYear()}.
+            {String(dateTaken.getMonth() + 1).padStart(2, "0")}.
+            {String(dateTaken.getDate()).padStart(2, "0")}
+          </p>
+        </div>
+
+        {/* Time */}
+        <div
+          className={`bg-foreground/10 rounded-md flex items-center justify-between ${compact ? "px-3 py-2" : "p-4"}`}
+        >
+          <p
+            className={`${compact ? "text-2xl" : "text-4xl"} font-semibold tracking-widest tabular-nums`}
+          >
+            {dateTaken.toLocaleTimeString("en-GB", { hour12: false })}
+          </p>
+          <ClockIcon
+            weight="duotone"
+            className={`${compact ? "text-xl" : "text-3xl"} opacity-40`}
+          />
+        </div>
       </div>
 
       {/* Adjuster */}
-      <div className="w-full flex gap-4">
+      <div
+        className={`w-full flex ${compact ? "flex-col-reverse gap-2" : "flex-row gap-4"}`}
+      >
         <DateAdjustButton
           Icon={ClockCounterClockwiseIcon}
           label="-12h"

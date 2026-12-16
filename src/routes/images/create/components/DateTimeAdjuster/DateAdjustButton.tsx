@@ -11,7 +11,7 @@ export default function DateAdjustButton({ Icon, label, onClick }: Props) {
     <button
       type="button"
       onClick={onClick}
-      className="flex-1 bg-foreground hover:bg-foreground/75 text-surface rounded-md flex items-center justify-center gap-3 px-4 py-3 transition-all duration-200 cursor-pointer"
+      className="flex-1 bg-foreground hover:bg-foreground/75 text-surface rounded-md flex items-center justify-center gap-3 px-3 py-2.5 transition-all duration-200 cursor-pointer"
     >
       <Icon weight="bold" className="text-2xl" />
       <p className="text-lg font-semibold">{label}</p>
