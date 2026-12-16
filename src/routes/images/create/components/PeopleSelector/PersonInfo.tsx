@@ -40,15 +40,36 @@ export default function PersonInfo({
 
   return (
     <div className="relative min-w-0 flex-none bg-foreground/10 text-foreground rounded-md p-4">
-      <div className="flex items-center gap-3 mb-5">
+      <div className="flex items-center gap-3 mb-3">
         <button
           onClick={handleClear}
-          className="text-xl text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"
+          className="text-md text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"
         >
           <XCircleIcon weight="fill" />
         </button>
 
-        <p className="text-md font-semibold opacity-80">Person information</p>
+        <p className="text-sm font-semibold opacity-60">Person information</p>
+      </div>
+
+      <div className="flex items-center gap-2 mb-4">
+        {selectedPerson.facebook ? (
+          <>
+            <FacebookLogoIcon weight="fill" className="text-xl text-blue-400" />
+            <p className="text-lg font-semibold text-blue-400">
+              {selectedPerson.facebook}
+            </p>
+          </>
+        ) : (
+          <>
+            <InstagramLogoIcon
+              weight="fill"
+              className="text-xl text-pink-400"
+            />
+            <p className="text-lg font-semibold text-pink-400">
+              {selectedPerson.instagram}
+            </p>
+          </>
+        )}
       </div>
 
       <div className="flex flex-col gap-4 mb-6">

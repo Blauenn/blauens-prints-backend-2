@@ -10,17 +10,19 @@ export default function PrintJobs() {
   )
 
   return (
-    <div className="bg-surface text-foreground rounded-md p-4">
+    <div className="h-full min-h-0 bg-surface text-foreground rounded-md flex flex-col overflow-hidden p-4">
       <CreateSectionHeader
         icon={PrinterIcon}
         label="Print Jobs"
         className="mb-4"
       />
 
-      <div className="grid grid-cols-3">
-        {selectedImage.people.map((person) => (
-          <PrintJobPerson key={person.id} person={person} />
-        ))}
+      <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="w-full flex flex-col gap-4">
+          {selectedImage.people.map((person) => (
+            <PrintJobPerson key={person.id} person={person} />
+          ))}
+        </div>
       </div>
     </div>
   )

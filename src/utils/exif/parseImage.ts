@@ -28,8 +28,6 @@ export async function parseImage(
   try {
     const exif = await exifr.parse(file, { xmp: true })
 
-    const focalLength = exif?.LensSpecification?.[0]
-
     const flash = exif?.Flash?.startsWith("Flash fired") ?? false
 
     // Split "and" or "," into an array
@@ -42,7 +40,6 @@ export async function parseImage(
     image.cameraName = exif?.Make
     image.cameraModel = exif?.Model
     image.lensModel = exif?.LensModel
-    image.focalLength = focalLength
     image.iso = exif?.ISO
     image.exposureTime = exif?.ExposureTime
     image.aperture = exif?.FNumber

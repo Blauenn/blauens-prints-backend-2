@@ -14,7 +14,6 @@ export type ImportedImageData = {
   cameraName?: string
   cameraModel?: string
   lensModel?: string
-  focalLength?: number
   iso?: number
   exposureTime?: number
   aperture?: number

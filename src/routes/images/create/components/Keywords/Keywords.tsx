@@ -5,7 +5,7 @@ import {
 } from "@phosphor-icons/react"
 import { CreateSectionHeader } from "../ui/CreateSectionHeader"
 import { useImageStore } from "../../stores/useImageStore"
-import Keyword from "./Keyword"
+import KeywordItem from "./KeywordItem"
 import AddValueButton from "../ui/AddValueButton"
 
 export default function Keywords() {
@@ -27,7 +27,7 @@ export default function Keywords() {
   }
 
   return (
-    <div className="bg-surface text-foreground rounded-md p-4">
+    <div className="w-full h-full min-h-0 bg-surface text-foreground rounded-md flex flex-col p-4 overflow-hidden">
       <div className="flex items-center justify-between mb-4">
         <CreateSectionHeader icon={BookBookmarkIcon} label="Keywords" />
 
@@ -40,7 +40,8 @@ export default function Keywords() {
         </button>
       </div>
 
-      <div className="bg-foreground/10 rounded-md flex flex-wrap gap-3 p-3">
+      {/* Keyword list */}
+      <div className="min-w-0 min-h-0 flex-1 bg-foreground/10 rounded-md overflow-y-auto flex flex-wrap items-start content-start gap-2 p-2">
         <AddValueButton
           Icon={PlusCircleIcon}
           label="Keyword"
@@ -49,7 +50,7 @@ export default function Keywords() {
         />
 
         {selectedImage.newKeywords.map((keyword, index) => (
-          <Keyword key={index} keyword={keyword} />
+          <KeywordItem key={index} keyword={keyword} />
         ))}
       </div>
     </div>

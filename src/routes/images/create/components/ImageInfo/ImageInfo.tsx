@@ -1,8 +1,9 @@
 import { useImageStore } from "../../stores/useImageStore"
+import Categories from "../Categories/Categories"
 import Keywords from "../Keywords/Keywords"
 import PeopleSelector from "../PeopleSelector/PeopleSelector"
 import PrintJobs from "../PrintJobs/PrintJobs"
-import ImagePreview from "./ImagePreview"
+import TechnicalInformation from "../TechnicalInformation/TechnicalInformation"
 import ImageUploadButton from "./ImageUploadButton"
 
 export default function ImageInfo() {
@@ -18,8 +19,22 @@ export default function ImageInfo() {
         <ImageUploadButton />
       </div>
 
+      <div className="flex">
+        <div className="basis-[30%]">
+          <TechnicalInformation />
+        </div>
+      </div>
+
       {/* Image keywords */}
-      <Keywords />
+      <div className="h-80 min-h-0 flex items-stretch gap-4 overflow-hidden">
+        <div className="basis-[40%] min-w-0">
+          <Keywords />
+        </div>
+
+        <div className="basis-[35%] min-w-0">
+          <Categories />
+        </div>
+      </div>
 
       {/* Image preview 
       <div className="w-[128px]">
@@ -27,11 +42,18 @@ export default function ImageInfo() {
       </div>
 
       {/* Print labs */}
-      {selectedImage && selectedImage.people.length > 0 && <PrintJobs />}
 
       {/* People */}
-      <div className="basis-[70%]">
-        <PeopleSelector />
+      <div className="h-128 min-h-0 flex items-stretch gap-4 overflow-hidden">
+        <div className="basis-[65%] min-w-0">
+          <PeopleSelector />
+        </div>
+
+        {selectedImage && selectedImage.people.length > 0 && (
+          <div className="basis-[35%] min-w-0">
+            <PrintJobs />
+          </div>
+        )}
       </div>
     </div>
   )

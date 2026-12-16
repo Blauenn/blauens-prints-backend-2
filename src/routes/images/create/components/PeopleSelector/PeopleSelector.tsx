@@ -67,7 +67,7 @@ export default function PeopleSelector() {
   }
 
   return (
-    <div className="w-full bg-surface rounded-md p-4">
+    <div className="w-full h-full min-h-0 bg-surface rounded-md flex flex-col p-4 overflow-hidden">
       {/* Search bar */}
       <div className="w-full bg-foreground rounded-md flex items-center gap-3 px-4 py-2 mb-4">
         <MagnifyingGlassIcon weight="bold" className="text-lg opacity-80" />
@@ -88,11 +88,11 @@ export default function PeopleSelector() {
       </div>
 
       <div
-        className={`${
+        className={`min-h-0 flex-1 ${
           selectedImage && selectedPerson
             ? "grid grid-cols-[30fr_70fr]"
             : "flex"
-        }  gap-4`}
+        } gap-4`}
       >
         {/* Person info */}
         {selectedImage && selectedPerson && (
@@ -103,7 +103,7 @@ export default function PeopleSelector() {
         )}
 
         {/* Person list */}
-        <div className="min-w-0 min-h-32 max-h-96 bg-foreground/10 rounded-md overflow-y-scroll flex flex-wrap items-start content-start gap-2 p-2">
+        <div className="min-w-0 min-h-0 flex-1 bg-foreground/10 rounded-md overflow-scroll flex flex-wrap items-start content-start gap-2 p-2">
           {/* Add person button */}
           <AddValueButton
             Icon={PlusCircleIcon}

@@ -4,7 +4,7 @@ type Props = {
   keyword: string
 }
 
-export default function Keyword({ keyword }: Props) {
+export default function KeywordItem({ keyword }: Props) {
   // Image
   const removeKeyword = useImageStore((state) => state.removeKeyword)
 

@@ -13,6 +13,10 @@ type ImageState = {
   resolveSelectedPeople: (people: People[]) => void
   togglePerson: (person: People) => void
 
+  setCategory: (categoryId: number) => void
+
+  setNumber: (amount: number) => void
+
   addKeyword: (keyword: string) => void
   removeKeyword: (keyword: string) => void
   resetKeywords: () => void
@@ -85,6 +89,42 @@ export const useImageStore = create<ImageState>((set) => ({
       images[state.selectedIndex] = {
         ...selectedImage,
         people: updatedPeople,
+      }
+
+      return { images }
+    }),
+
+  // Category
+  setCategory: (category) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        category,
+      }
+
+      return { images }
+    }),
+
+  // Number
+  setNumber: (number) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        number,
       }
 
       return { images }
