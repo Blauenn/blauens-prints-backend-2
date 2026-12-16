@@ -1,0 +1,135 @@
+import { usePeople } from "#/data/create/people/usePeople"
+import {
+  MagnifyingGlassIcon,
+  PlusCircleIcon,
+  XCircleIcon,
+} from "@phosphor-icons/react"
+import { useImageStore } from "../../stores/useImageStore"
+import { useEffect, useState } from "react"
+import PersonInfo from "./PersonInfo"
+import AddValueButton from "../ui/AddValueButton"
+import Person from "./Person"
+
+export default function PeopleSelector() {
+  // Image
+  const selectedImage = useImageStore((state) =>
+    state.selectedIndex !== null ? state.images[state.selectedIndex] : null,
+  )
+
+  // People
+  const { data: people = [] } = usePeople()
+  const resolveSelectedPeople = useImageStore(
+    (state) => state.resolveSelectedPeople,
+  )
+
+  useEffect(() => {
+    if (people.length > 0) {
+      resolveSelectedPeople(people)
+    }
+  }, [people, resolveSelectedPeople])
+
+  const [peopleSearch, setPeopleSearch] = useState("")
+  const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null)
+
+  const clearSelectedPerson = () => {
+    setSelectedPersonId(null)
+  }
+
+  const selectedPerson = people.find((person) => person.id === selectedPersonId)
+
+  const filteredPeople = people.filter((person) => {
+    const name = person.facebook || person.instagram || String(person.id)
+
+    return (
+      name.toLowerCase().includes(peopleSearch.toLowerCase()) ||
+      selectedImage?.people.some(
+        (selectedPerson) => selectedPerson.id === person.id,
+      )
+    )
+  })
+
+  // Sort selected people
+  const peopleToDisplay = [...filteredPeople].sort((a, b) => {
+    const aSelected = selectedImage?.people.some((person) => person.id === a.id)
+
+    const bSelected = selectedImage?.people.some((person) => person.id === b.id)
+
+    return Number(bSelected) - Number(aSelected)
+  })
+
+  function addSomething() {
+    console.log("Hello world")
+  }
+
+  function validateSomething() {
+    console.log("Sounds good.")
+    return true
+  }
+
+  return (
+    <div className="w-full bg-surface rounded-md p-4">
+      {/* Search bar */}
+      <div className="w-full bg-foreground rounded-md flex items-center gap-3 px-4 py-2 mb-4">
+        <MagnifyingGlassIcon weight="bold" className="text-lg opacity-80" />
+
+        <input
+          value={peopleSearch}
+          onChange={(event) => setPeopleSearch(event.target.value)}
+          placeholder="Search people..."
+          className="w-full outline-none"
+        />
+
+        <button
+          onClick={() => setPeopleSearch("")}
+          className="text-xl opacity-80 hover:opacity-50 transition-all duration-200 cursor-pointer"
+        >
+          <XCircleIcon weight="fill" />
+        </button>
+      </div>
+
+      <div
+        className={`${
+          selectedImage && selectedPerson
+            ? "grid grid-cols-[30fr_70fr]"
+            : "flex"
+        }  gap-4`}
+      >
+        {/* Person info */}
+        {selectedImage && selectedPerson && (
+          <PersonInfo
+            selectedPerson={selectedPerson}
+            clearSelectedPerson={clearSelectedPerson}
+          />
+        )}
+
+        {/* Person list */}
+        <div className="min-w-0 min-h-32 max-h-96 bg-foreground/10 rounded-md overflow-y-scroll flex flex-wrap items-start content-start gap-2 p-2">
+          {/* Add person button */}
+          <AddValueButton
+            Icon={PlusCircleIcon}
+            label="Person"
+            onAddValue={addSomething}
+            validateValue={validateSomething}
+          />
+
+          {/* All person */}
+          {peopleToDisplay.map((person) => {
+            const isSelected = selectedImage?.people.some(
+              (selectedPerson) => selectedPerson.id === person.id,
+            )
+
+            return (
+              <Person
+                key={person.id}
+                person={person}
+                isSelected={!!isSelected}
+                isActive={selectedPerson?.id === person.id}
+                onClick={() => setSelectedPersonId(person.id)}
+              />
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}

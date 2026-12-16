@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useImageStore } from "../../stores/useImageStore"
-import { usePeople } from "#/data/create/usePeople"
+import { usePeople } from "#/data/create/people/usePeople"
 import { parseImages } from "#/utils/exif/parseImages"
 import FileImage from "./FileImage"
 
@@ -60,6 +60,8 @@ export default function FileSelector() {
   }, [selectedIndex])
 
   return (
+    // TODO: Deduplicate images during import
+
     <div
       ref={containerRef}
       onClick={() => inputRef.current?.click()}

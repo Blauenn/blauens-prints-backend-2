@@ -1,5 +1,6 @@
 import { db } from "#/db"
-import { people as peopleTable } from "../../../drizzle/schema"
+import { asc, sql } from "drizzle-orm"
+import { people as peopleTable } from "../../../../drizzle/schema"
 
 export async function getPeopleForImageImport() {
   return db
@@ -10,4 +11,7 @@ export async function getPeopleForImageImport() {
       instagram: peopleTable.instagram,
     })
     .from(peopleTable)
+    .orderBy(
+      asc(sql`coalesce(${peopleTable.facebook}, ${peopleTable.instagram})`),
+    )
 }

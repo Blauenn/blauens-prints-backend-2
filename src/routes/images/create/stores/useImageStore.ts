@@ -1,0 +1,173 @@
+import type { ImportedImageData } from "#/types/Image"
+import type { People } from "#/types/People"
+import { resolvePeople } from "#/utils/exif/resolvePeople"
+import { create } from "zustand"
+
+type ImageState = {
+  images: ImportedImageData[]
+  selectedIndex: number | null
+
+  addImages: (images: ImportedImageData[]) => void
+  selectImage: (index: number) => void
+
+  resolveSelectedPeople: (people: People[]) => void
+  togglePerson: (person: People) => void
+
+  addKeyword: (keyword: string) => void
+  removeKeyword: (keyword: string) => void
+  resetKeywords: () => void
+
+  previousImage: () => void
+  nextImage: () => void
+}
+
+export const useImageStore = create<ImageState>((set) => ({
+  images: [],
+  selectedIndex: null,
+
+  addImages: (newImages) =>
+    set((state) => ({
+      images: [...state.images, ...newImages],
+      selectedIndex: state.selectedIndex ?? (newImages.length > 0 ? 0 : null),
+    })),
+
+  selectImage: (index) =>
+    set((state) => {
+      if (index < 0 || index >= state.images.length) return state
+
+      return { selectedIndex: index }
+    }),
+
+  // People
+  resolveSelectedPeople: (people) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+
+      if (!selectedImage) return state
+
+      const selectedPeople = [...selectedImage.people]
+      const unresolvedPeople = [...selectedImage.unresolvedPeople]
+
+      resolvePeople(unresolvedPeople, selectedPeople, people)
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        people: selectedPeople,
+        unresolvedPeople,
+      }
+
+      return { images }
+    }),
+
+  togglePerson: (person: People) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const isSelected = selectedImage.people.some(
+        (selectedPerson) => selectedPerson.id === person.id,
+      )
+
+      const updatedPeople = isSelected
+        ? selectedImage.people.filter(
+            (selectedPerson) => selectedPerson.id !== person.id,
+          )
+        : [...selectedImage.people, person]
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        people: updatedPeople,
+      }
+
+      return { images }
+    }),
+
+  // Keywords
+  addKeyword: (keyword) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      // Don't add if keyword already exists
+      if (
+        selectedImage.newKeywords.some(
+          (item) => item.toLowerCase() === keyword.toLowerCase(),
+        )
+      ) {
+        return state
+      }
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        newKeywords: [...selectedImage.newKeywords, keyword],
+      }
+
+      return { images }
+    }),
+
+  removeKeyword: (keyword) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        newKeywords: selectedImage.newKeywords.filter(
+          (item) => item !== keyword,
+        ),
+      }
+
+      return { images }
+    }),
+
+  resetKeywords: () =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const selectedImage = state.images[state.selectedIndex]
+      if (!selectedImage) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...selectedImage,
+        newKeywords: [...selectedImage.keywords],
+      }
+
+      return { images }
+    }),
+
+  // Image navigation
+  previousImage: () =>
+    set((state) => ({
+      selectedIndex:
+        state.selectedIndex !== null && state.selectedIndex > 0
+          ? state.selectedIndex - 1
+          : state.selectedIndex,
+    })),
+
+  nextImage: () =>
+    set((state) => ({
+      selectedIndex:
+        state.selectedIndex !== null &&
+        state.selectedIndex < state.images.length - 1
+          ? state.selectedIndex + 1
+          : state.selectedIndex,
+    })),
+}))
