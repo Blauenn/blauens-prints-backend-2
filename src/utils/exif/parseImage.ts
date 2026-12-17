@@ -36,6 +36,22 @@ export async function parseImage(
       .map((person: string) => person.trim())
       .filter(Boolean)
 
+    // Image width and height
+    const dimensions = file.name.match(/(\d+)\s*x\s*(\d+)/)
+
+    if (dimensions) {
+      image.width = Number(dimensions[1])
+      image.height = Number(dimensions[2])
+    }
+
+    // If the dimensions cannot be parsed from the file name
+    if (image.width === undefined || image.height === undefined) {
+      const bitmap = await createImageBitmap(file)
+      image.width = exif?.ExifImageWidth ?? exif?.ImageWidth ?? bitmap.width
+      image.height = exif?.ExifImageHeight ?? exif?.ImageHeight ?? bitmap.height
+      bitmap.close()
+    }
+
     image.fileName = exif?.PreservedFileName
     image.cameraName = exif?.Make
     image.cameraModel = exif?.Model
@@ -66,13 +82,6 @@ export async function parseImage(
     image.number = imageIdentity.number
   } catch (error) {
     console.error(`Failed to parse image: ${file.name}`, error)
-  }
-
-  const dimensions = file.name.match(/(\d+)\s*x\s*(\d+)/)
-
-  if (dimensions) {
-    image.width = Number(dimensions[1])
-    image.height = Number(dimensions[2])
   }
 
   return image
