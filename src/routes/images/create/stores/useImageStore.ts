@@ -12,6 +12,7 @@ type ImageState = {
 
   resolveSelectedPeople: (people: People[]) => void
   togglePerson: (person: People) => void
+  removeUnresolvedPerson: (name: string) => void
 
   setCategory: (categoryId: number) => void
 
@@ -94,6 +95,22 @@ export const useImageStore = create<ImageState>((set) => ({
       images[state.selectedIndex] = {
         ...selectedImage,
         people: updatedPeople,
+      }
+
+      return { images }
+    }),
+
+  removeUnresolvedPerson: (name) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...images[state.selectedIndex],
+        unresolvedPeople: images[state.selectedIndex].unresolvedPeople.filter(
+          (person) => person !== name,
+        ),
       }
 
       return { images }

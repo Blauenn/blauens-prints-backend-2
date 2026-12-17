@@ -7,13 +7,16 @@ import {
 import { useImageStore } from "../../stores/useImageStore"
 import { useEffect, useState } from "react"
 import PersonInfo from "./PersonInfo"
-import AddValueButton from "../ui/AddValueButton"
 import Person from "./Person"
+import PeopleAddButton from "./PeopleAddButton"
 
 export default function PeopleSelector() {
   // Image
   const selectedImage = useImageStore((state) =>
     state.selectedIndex !== null ? state.images[state.selectedIndex] : null,
+  )
+  const removeUnresolvedPerson = useImageStore(
+    (state) => state.removeUnresolvedPerson,
   )
 
   // People
@@ -57,15 +60,6 @@ export default function PeopleSelector() {
     return Number(bSelected) - Number(aSelected)
   })
 
-  function addSomething() {
-    console.log("Hello world")
-  }
-
-  function validateSomething() {
-    console.log("Sounds good.")
-    return true
-  }
-
   return (
     <div className="w-full h-full min-h-0 bg-surface rounded-md flex flex-col p-4 overflow-hidden">
       {/* Search bar */}
@@ -105,12 +99,27 @@ export default function PeopleSelector() {
         {/* Person list */}
         <div className="min-w-0 min-h-0 flex-1 bg-foreground/10 rounded-md overflow-scroll flex flex-wrap items-start content-start gap-2 p-2">
           {/* Add person button */}
-          <AddValueButton
+          <PeopleAddButton
             Icon={PlusCircleIcon}
             label="Person"
-            onAddValue={addSomething}
-            validateValue={validateSomething}
+            validateValue={(value) => value.trim().length > 0}
+            onDismiss={() => {}}
           />
+
+          {/* Person that's parsed from description but does not yet exist on DB */}
+          {selectedImage!.unresolvedPeople.map((person) => (
+            <PeopleAddButton
+              key={person}
+              Icon={PlusCircleIcon}
+              label="Person"
+              defaultValue={person}
+              isEditing
+              validateValue={(value) => value.trim().length > 0}
+              onDismiss={() => {
+                removeUnresolvedPerson(person)
+              }}
+            />
+          ))}
 
           {/* All person */}
           {peopleToDisplay.map((person) => {

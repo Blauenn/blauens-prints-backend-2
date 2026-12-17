@@ -7,6 +7,8 @@ type Props = {
   label: string
   onAddValue: (value: string) => void
   validateValue: (value: string) => boolean
+  isEditing?: boolean
+  onDismiss?: () => void
 }
 
 export default function AddValueButton({
@@ -14,8 +16,10 @@ export default function AddValueButton({
   label,
   onAddValue,
   validateValue,
+  isEditing = false,
+  onDismiss,
 }: Props) {
-  const [isAdding, setIsAdding] = useState(false)
+  const [isAdding, setIsAdding] = useState(isEditing)
   const [addingValue, setAddingValue] = useState("")
 
   function onConfirm() {
@@ -28,6 +32,12 @@ export default function AddValueButton({
 
   function onCancel() {
     setAddingValue("")
+
+    if (isEditing) {
+      onDismiss?.()
+      return
+    }
+
     setIsAdding(false)
   }
 
