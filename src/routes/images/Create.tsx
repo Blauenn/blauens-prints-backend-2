@@ -1,173 +1,58 @@
-import type { ImportedImageData } from "#/types/Image"
-import { createFileRoute, Link } from "@tanstack/react-router"
-import { CaretLeftIcon, CloudArrowUpIcon } from "@phosphor-icons/react"
-import { useEffect, useState } from "react"
-import FileImageThumbnailUrls from "#/components/routeBased/images/create/FileImageThumbnailUrls"
-import { Categories } from "#/constants/categories"
-import { getPeople, people } from "#/data/people"
-import type { People } from "#/types/People"
-import FilePrintJobs from "#/components/routeBased/images/create/FilePrintJobs"
-import { uploadImage } from "#/data/images"
-import FileTechnicalInformation from "#/components/routeBased/images/create/FileTechnicalInformation"
-import { getPrintLabs } from "#/data/prints"
-import FileSelector from "#/components/routeBased/images/create/FileSelector/FileSelector"
-import FilePeople from "#/components/routeBased/images/create/FilePeople/FilePeople"
-import FileKeywords from "#/components/routeBased/images/create/FileKeywords/FileKeywords"
-import FileCategory from "#/components/routeBased/images/create/FileCategory/FileCategory"
+import { createFileRoute } from "@tanstack/react-router"
+import FileSelector from "./create/components/FileSelector/FileSelector"
+import FileSelectorNavigation from "./create/components/FileSelector/FileSelectorNavigation"
+import { useImageStore } from "./create/stores/useImageStore"
+import ImageInfo from "./create/components/ImageInfo/ImageInfo"
+import { TrashIcon } from "@phosphor-icons/react"
 
 export const Route = createFileRoute("/images/create")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  const [peopleSearch, setPeopleSearch] = useState("")
+  // Images
+  const selectedIndex = useImageStore((state) => state.selectedIndex)
+  const image = useImageStore((state) => state.images[selectedIndex!])
+  const removeImage = useImageStore((state) => state.removeImage)
 
-  const [images, setImages] = useState<ImportedImageData[]>([])
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const selectedImage = images[selectedIndex]
-
-  const [peopleData, setPeopleData] = useState<People[]>([])
-
-  useEffect(() => {
-    async function loadPeople() {
-      await getPeople()
-      setPeopleData([...people])
-    }
-
-    async function loadPrintLabs() {
-      await getPrintLabs()
-    }
-
-    loadPeople()
-    loadPrintLabs()
-  }, [])
-
-  const [isUploading, setIsUploading] = useState(false)
+  const imagesLength = useImageStore((state) => state.images.length)
 
   return (
-    <div
-      className={`p-8 h-full transition-all duration-500 ease-out 
-	  ${selectedImage && Categories[selectedImage.category - 1].background_soft}`}
-    >
-      <Link to="/" className="text-2xl font-bold">
-        <div className="flex flex-row items-center gap-2">
-          <CaretLeftIcon size={32} weight="bold" />
-          <h1 className="text-2xl font-bold">Return</h1>
-        </div>
-      </Link>
+    <>
+      <nav className="fixed z-50 w-full bg-surface text-foreground p-4">
+        <div className="flex items-center justify-between pt-1 pb-4">
+          {/* Header */}
+          <h1 className="text-2xl font-semibold">Blauens Prints</h1>
 
-      <div className="flex flex-col gap-4 mt-8">
-        <div className="flex gap-4 h-80">
-          {selectedImage && (
-            <section className={`h-full shrink-0`}>
-              <img
-                src={
-                  selectedImage.imageUrl
-                    ? selectedImage.imageUrl
-                    : URL.createObjectURL(selectedImage.file)
-                }
-                className="h-full w-auto object-contain rounded-md shadow-md"
-              />
-            </section>
-          )}
+          {/* File selector navigation */}
+          {imagesLength > 0 && (
+            <div className="flex items-center gap-4">
+              {/* Delete image button */}
+              <button
+                onClick={() => removeImage(image)}
+                className="text-3xl hover:text-foreground/75 hover:text-red-400 transition-all duration-200 cursor-pointer"
+              >
+                <TrashIcon weight="duotone" />
+              </button>
 
-          <FileSelector
-            className="w-full"
-            images={images}
-            setImages={setImages}
-            selectedIndex={selectedIndex}
-            setSelectedIndex={setSelectedIndex}
-          />
-        </div>
-
-        {images.length > 0 ? (
-          <section className="flex flex-col gap-4">
-            <div className="grid grid-cols-8 items-stretch gap-4">
-              <div className="col-span-2 self-start min-w-0">
-                <FileCategory
-                  selectedImage={selectedImage}
-                  setImages={setImages}
-                  selectedIndex={selectedIndex}
-                />
+              <div className="flex items-center gap-3">
+                <FileSelectorNavigation />
               </div>
-
-              <div className="col-span-4 relative min-w-0 min-h-0">
-                <FilePrintJobs
-                  className="absolute inset-0 min-h-0 overflow-y-auto"
-                  setImages={setImages}
-                  selectedIndex={selectedIndex}
-                  selectedImage={selectedImage}
-                />
-              </div>
-
-              <FileImageThumbnailUrls
-                className="col-span-2"
-                selectedImage={selectedImage}
-                setImages={setImages}
-                selectedIndex={selectedIndex}
-              />
-
-              <FilePeople
-                className="col-span-6"
-                selectedImage={selectedImage}
-                setImages={setImages}
-                selectedIndex={selectedIndex}
-                people={peopleData}
-                setPeople={setPeopleData}
-                peopleSearch={peopleSearch}
-                setPeopleSearch={setPeopleSearch}
-              />
-
-              <FileKeywords
-                className="col-span-2"
-                selectedImage={selectedImage}
-                setImages={setImages}
-                selectedIndex={selectedIndex}
-              />
-
-              <FileTechnicalInformation
-                className="col-span-6"
-                setImages={setImages}
-                selectedImage={selectedImage}
-                selectedIndex={selectedIndex}
-              />
             </div>
+          )}
+        </div>
 
-            <button
-              type="button"
-              onClick={async () => {
-                if (!selectedImage || isUploading) return
+        {/* File selector */}
+        <div className="min-w-0">
+          <FileSelector />
+        </div>
+      </nav>
 
-                setIsUploading(true)
-
-                try {
-                  await uploadImage(selectedImage)
-
-                  setImages((current) =>
-                    current.filter((_, index) => index !== selectedIndex),
-                  )
-                } catch (error) {
-                  console.error("Failed to upload image:", error)
-                } finally {
-                  setIsUploading(false)
-                }
-              }}
-              className={`button shadow-xl fixed bottom-6 right-6 z-50 rounded-full p-6 flex gap-4 border border-gray-200 bg-gray-200/50 hover:border-invisible group 
-		    ${selectedImage && Categories[selectedImage.category - 1].background_hover}
-		    ${isUploading && `${Categories[selectedImage.category - 1].background} opacity-90 border-invisible cursor-auto`}`}
-            >
-              <CloudArrowUpIcon
-                size={40}
-                weight="duotone"
-                className={`text-gray-500 
-		      ${isUploading ? "text-white opacity-50" : "group-hover:text-white"}`}
-              />
-            </button>
-          </section>
-        ) : (
-          ""
-        )}
+      <div className="p-6">
+        <div className="mt-56">
+          {selectedIndex != null && imagesLength > 0 && <ImageInfo />}
+        </div>
       </div>
-    </div>
+    </>
   )
 }

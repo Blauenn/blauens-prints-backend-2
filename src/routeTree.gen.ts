@@ -10,18 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ImagesAddRouteImport } from './routes/images/add'
 import { Route as ImagesCreateRouteImport } from './routes/images/create'
 import { Route as ImagesUpdateRouteImport } from './routes/images/update'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImagesAddRoute = ImagesAddRouteImport.update({
-  id: '/images/add',
-  path: '/images/add',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImagesCreateRoute = ImagesCreateRouteImport.update({
@@ -37,34 +31,30 @@ const ImagesUpdateRoute = ImagesUpdateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/images/add': typeof ImagesAddRoute
   '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/images/add': typeof ImagesAddRoute
   '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/images/add': typeof ImagesAddRoute
   '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/images/add' | '/images/create' | '/images/update'
+  fullPaths: '/' | '/images/create' | '/images/update'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/images/add' | '/images/create' | '/images/update'
-  id: '__root__' | '/' | '/images/add' | '/images/create' | '/images/update'
+  to: '/' | '/images/create' | '/images/update'
+  id: '__root__' | '/' | '/images/create' | '/images/update'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ImagesAddRoute: typeof ImagesAddRoute
   ImagesCreateRoute: typeof ImagesCreateRoute
   ImagesUpdateRoute: typeof ImagesUpdateRoute
 }
@@ -76,13 +66,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/images/add': {
-      id: '/images/add'
-      path: '/images/add'
-      fullPath: '/images/add'
-      preLoaderRoute: typeof ImagesAddRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/images/create': {
@@ -104,7 +87,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ImagesAddRoute: ImagesAddRoute,
   ImagesCreateRoute: ImagesCreateRoute,
   ImagesUpdateRoute: ImagesUpdateRoute,
 }

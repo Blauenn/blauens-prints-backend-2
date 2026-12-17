@@ -1,5 +1,5 @@
 import { db } from "#/db"
-import type { UploadImageData } from "./images.function"
+import type { UploadImageData } from "#/types/Image"
 import { images, printJobs } from "../../../../drizzle/schema"
 
 export async function uploadImageToDB(data: UploadImageData) {

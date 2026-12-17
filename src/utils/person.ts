@@ -1,1 +1,1 @@
-const normalizePersonName = (value: string) => value.trim().toLowerCase()
+export const normalizePersonName = (value: string) => value.trim().toLowerCase()

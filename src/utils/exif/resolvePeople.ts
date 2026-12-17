@@ -1,5 +1,5 @@
-import { normalizePersonName } from "#/functions/strings"
 import type { People } from "#/types/People"
+import { normalizePersonName } from "../person"
 
 export function resolvePeople(
   unresolvedPeople: string[],
