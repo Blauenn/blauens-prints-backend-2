@@ -40,15 +40,15 @@ export default function PersonInfo({
 
   return (
     <div className="relative min-w-0 flex-none bg-foreground/10 text-foreground rounded-md p-4">
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <p className="text-sm font-semibold opacity-60">Person information</p>
+
         <button
           onClick={handleClear}
           className="text-md text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"
         >
           <XCircleIcon weight="fill" />
         </button>
-
-        <p className="text-sm font-semibold opacity-60">Person information</p>
       </div>
 
       <div className="flex items-center gap-2 mb-4">

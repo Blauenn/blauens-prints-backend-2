@@ -4,6 +4,7 @@ import { useImageStore } from "../../stores/useImageStore"
 import FileSelectorNavigation from "../FileSelector/FileSelectorNavigation"
 import FileSelector from "../FileSelector/FileSelector"
 import HoldToConfirm from "#/components/ui/HoldToConfirm"
+import CategoryNumberSettingsButton from "../Categories/CategoryNumberSettingsButton"
 
 export default function CreateNavbar() {
   // Images
@@ -25,11 +26,15 @@ export default function CreateNavbar() {
         </Link>
 
         {/* File selector navigation */}
-        {imagesLength > 0 && (
+        {imagesLength > 0 ? (
           <div className="flex items-center gap-4">
             {/* Clear images button */}
-            <HoldToConfirm timeout={1000} onComplete={clearImages}>
-              <button className="text-2xl hover:text-red-400 transition-all duration-200 cursor-grab">
+            <HoldToConfirm
+              timeout={1000}
+              onComplete={clearImages}
+              className="hover:text-red-400 group"
+            >
+              <button className="text-2xl group-hover:text-red-400 transition-all duration-200 cursor-grab">
                 <BroomIcon weight="duotone" />
               </button>
             </HoldToConfirm>
@@ -46,6 +51,11 @@ export default function CreateNavbar() {
               <FileSelectorNavigation />
             </div>
           </div>
+        ) : (
+          <>
+            {/* Category number settings */}
+            <CategoryNumberSettingsButton />
+          </>
         )}
       </div>
 

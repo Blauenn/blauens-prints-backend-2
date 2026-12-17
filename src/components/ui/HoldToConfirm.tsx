@@ -3,12 +3,14 @@ import { useRef, useState, type ReactNode } from "react"
 type Props = {
   timeout: number
   onComplete: () => void
+  className?: string
   children: ReactNode
 }
 
 export default function HoldToConfirm({
   timeout,
   onComplete,
+  className,
   children,
 }: Props) {
   const [isHolding, setIsHolding] = useState(false)
@@ -42,7 +44,7 @@ export default function HoldToConfirm({
 
   return (
     <div
-      className="relative inline-flex items-center justify-center p-1 cursor-grab"
+      className={`relative inline-flex items-center justify-center p-1 cursor-grab ${className}`}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}

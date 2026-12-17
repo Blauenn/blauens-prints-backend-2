@@ -3,6 +3,7 @@ import { CreateSectionHeader } from "../ui/CreateSectionHeader"
 import { useCategories } from "#/data/create/categories/useCategories"
 import CategoryItem from "./CategoryItem"
 import CategoryNumber from "./CategoryNumber"
+import CategoryNumberSettingsButton from "./CategoryNumberSettingsButton"
 
 export default function Categories() {
   // Categories
@@ -10,11 +11,11 @@ export default function Categories() {
 
   return (
     <div className="w-full h-full min-h-0 bg-surface text-foreground rounded-md flex flex-col p-4 overflow-hidden">
-      <CreateSectionHeader
-        icon={ArchiveIcon}
-        label="Category"
-        className="mb-4"
-      />
+      <div className="flex items-center justify-between gap-4 mb-4">
+        <CreateSectionHeader icon={ArchiveIcon} label="Category" />
+
+        <CategoryNumberSettingsButton />
+      </div>
 
       <div className="min-h-0 overflow-y-auto">
         {/* Category list */}

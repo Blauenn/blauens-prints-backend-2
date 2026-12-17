@@ -28,7 +28,7 @@ export const useCategoryNumberStore = create<CategoryNumberStore>()(
         set((state) => {
           const updatedCategory = {
             ...category,
-            startingNumber: Math.max(0, category.startingNumber),
+            startingNumber: Math.max(1, category.startingNumber),
           }
 
           const exists = state.categories.some(
