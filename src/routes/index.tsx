@@ -1,11 +1,23 @@
+import { GearIcon } from "@phosphor-icons/react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/")({ component: Home })
 
 function Home() {
   return (
-    <div className="p-8 text-foreground">
-      <h1 className="text-3xl font-black mb-8">Blauens Prints Backend</h1>
+    <div className="p-8 text-fereground">
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl text-surface font-black mb-8">
+          Blauens Prints Backend
+        </h1>
+
+        <Link
+          to="/settings"
+          className="text-3xl hover:text-surface/75 transition-all duration-200 cursor-pointer"
+        >
+          <GearIcon weight="duotone" />
+        </Link>
+      </div>
 
       <div className="flex flex-row gap-4">
         <Link

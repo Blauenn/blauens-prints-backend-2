@@ -81,7 +81,7 @@ export default function PrintJobPerson({ person }: Props) {
             label: printLab.name,
             value: printLab.id,
           }))}
-          value={printJob?.printLabId ?? ""}
+          value={printJob?.printLabId ?? 1}
           onChange={(value) =>
             upsertPrintJob(person.id, {
               printLabId: value ? Number(value) : null,
@@ -105,7 +105,7 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={ScrollIcon}
           label="Paper type"
           options={paperTypeOptions}
-          value={printJob?.paperType ?? "Satin"}
+          value={printJob?.paperType ?? "Matte"}
           onChange={(value) => upsertPrintJob(person.id, { paperType: value })}
         />
       </div>
@@ -115,7 +115,7 @@ export default function PrintJobPerson({ person }: Props) {
         <PrintJobDatePicker
           Icon={ArrowFatUpIcon}
           label="Sent"
-          value={printJob?.sentToLabAt ?? null}
+          value={printJob?.sentToLabAt ?? "2023-01-01 12:00:00"}
           onChange={(value) =>
             upsertPrintJob(person.id, { sentToLabAt: value })
           }
@@ -127,7 +127,7 @@ export default function PrintJobPerson({ person }: Props) {
           disabled={printJob?.sentToLabAt == null}
           Icon={ArrowFatDownIcon}
           label="Received"
-          value={printJob?.receivedFromLabAt ?? null}
+          value={printJob?.receivedFromLabAt ?? "2023-01-01 12:00:00"}
           onChange={(value) =>
             upsertPrintJob(person.id, { receivedFromLabAt: value })
           }

@@ -18,7 +18,7 @@ export default function PrintJobDatePicker({
   onClear,
 }: Props) {
   return (
-    <div className="w-full flex flex-col gap-1.5">
+    <div className="w-full min-w-0 flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
         <Icon weight="duotone" className="text-md" />
         <p className="text-[13px]">{label}</p>

@@ -10,17 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ImagesCreateRouteImport } from './routes/images/create'
 import { Route as ImagesUpdateRouteImport } from './routes/images/update'
+import { Route as SettingsIndexRouteImport } from './routes/settings/index'
+import { Route as ImagesCreateIndexRouteImport } from './routes/images/create/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImagesCreateRoute = ImagesCreateRouteImport.update({
-  id: '/images/create',
-  path: '/images/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImagesUpdateRoute = ImagesUpdateRouteImport.update({
@@ -28,35 +24,49 @@ const ImagesUpdateRoute = ImagesUpdateRouteImport.update({
   path: '/images/update',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsIndexRoute = SettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImagesCreateIndexRoute = ImagesCreateIndexRouteImport.update({
+  id: '/images/create/',
+  path: '/images/create/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
+  '/settings/': typeof SettingsIndexRoute
+  '/images/create/': typeof ImagesCreateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
+  '/settings': typeof SettingsIndexRoute
+  '/images/create': typeof ImagesCreateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/images/create': typeof ImagesCreateRoute
   '/images/update': typeof ImagesUpdateRoute
+  '/settings/': typeof SettingsIndexRoute
+  '/images/create/': typeof ImagesCreateIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/images/create' | '/images/update'
+  fullPaths: '/' | '/images/update' | '/settings/' | '/images/create/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/images/create' | '/images/update'
-  id: '__root__' | '/' | '/images/create' | '/images/update'
+  to: '/' | '/images/update' | '/settings' | '/images/create'
+  id: '__root__' | '/' | '/images/update' | '/settings/' | '/images/create/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ImagesCreateRoute: typeof ImagesCreateRoute
   ImagesUpdateRoute: typeof ImagesUpdateRoute
+  SettingsIndexRoute: typeof SettingsIndexRoute
+  ImagesCreateIndexRoute: typeof ImagesCreateIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,13 +78,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/images/create': {
-      id: '/images/create'
-      path: '/images/create'
-      fullPath: '/images/create'
-      preLoaderRoute: typeof ImagesCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/images/update': {
       id: '/images/update'
       path: '/images/update'
@@ -82,13 +85,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImagesUpdateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/': {
+      id: '/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof SettingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/images/create/': {
+      id: '/images/create/'
+      path: '/images/create'
+      fullPath: '/images/create/'
+      preLoaderRoute: typeof ImagesCreateIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ImagesCreateRoute: ImagesCreateRoute,
   ImagesUpdateRoute: ImagesUpdateRoute,
+  SettingsIndexRoute: SettingsIndexRoute,
+  ImagesCreateIndexRoute: ImagesCreateIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
