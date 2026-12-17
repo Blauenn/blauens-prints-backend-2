@@ -62,16 +62,16 @@ export default function ImageKit() {
     try {
       setIsUploading(true)
 
-      const { imageUrl, thumbnailUrl } = await uploadImageFile({
+      const { imageUrl } = await uploadImageFile({
         file: selectedImage.file,
         fileName: fullFileName,
       })
 
       setImageUrlLocal(imageUrl)
-      setThumbnailUrlLocal(thumbnailUrl)
+      setThumbnailUrlLocal(imageUrl)
 
       setImageUrl(imageUrl)
-      setThumbnailUrl(thumbnailUrl)
+      setThumbnailUrl(imageUrl)
     } catch (error) {
       console.error("ImageKit upload failed:", error)
     } finally {

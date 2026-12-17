@@ -1,11 +1,17 @@
 import type { ImportedImageData } from "#/types/Image"
 import type { People } from "#/types/People"
+import type { PrintJob } from "#/types/Prints"
 import { resolvePeople } from "#/utils/exif/resolvePeople"
 import { create } from "zustand"
 
 type ImageState = {
   images: ImportedImageData[]
   selectedIndex: number | null
+
+  upsertPrintJob: (
+    personId: number,
+    updates: Partial<Omit<PrintJob, "personId">>,
+  ) => void
 
   addImages: (images: ImportedImageData[]) => void
   selectImage: (index: number) => void
@@ -46,6 +52,44 @@ export const useImageStore = create<ImageState>((set) => ({
       if (index < 0 || index >= state.images.length) return state
 
       return { selectedIndex: index }
+    }),
+
+  // Print jobs
+  upsertPrintJob: (personId, updates) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const images = [...state.images]
+      const image = images[state.selectedIndex]
+
+      const existingJob = image.printJobs.find(
+        (job) => job.personId === personId,
+      )
+
+      const printJob: PrintJob = existingJob
+        ? { ...existingJob, ...updates }
+        : {
+            personId,
+            printLabId: 3,
+            size: "4x6",
+            paperType: "Satin",
+            sentToLabAt: null,
+            receivedFromLabAt: null,
+            deliveredAt: null,
+            deliveredTo: personId,
+            ...updates,
+          }
+
+      images[state.selectedIndex] = {
+        ...image,
+        printJobs: existingJob
+          ? image.printJobs.map((job) =>
+              job.personId === personId ? printJob : job,
+            )
+          : [...image.printJobs, printJob],
+      }
+
+      return { images }
     }),
 
   // People

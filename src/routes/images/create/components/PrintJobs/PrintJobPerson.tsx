@@ -1,5 +1,4 @@
 import type { People } from "#/types/People"
-import type { PrintJob } from "#/types/Prints"
 import {
   ArrowFatUpIcon,
   EnvelopeIcon,
@@ -8,33 +7,30 @@ import {
   ScrollIcon,
   UserCircleIcon,
 } from "@phosphor-icons/react"
-import { useState } from "react"
 import PrintJobSelect from "./PrintJobSelect"
 import PrintJobDatePicker from "./PrintJobDatePicker"
 import { ArrowFatDownIcon } from "@phosphor-icons/react/dist/ssr"
 import { usePeople } from "#/data/create/people/usePeople"
 import { usePrintLabs } from "#/data/create/printLabs/usePrintLabs"
+import { useImageStore } from "../../stores/useImageStore"
 
 type Props = {
   person: People
 }
 
-export default function PrintJob({ person }: Props) {
+export default function PrintJobPerson({ person }: Props) {
+  // Images
+  const printJob = useImageStore((state) =>
+    state.images[state.selectedIndex!].printJobs.find(
+      (job) => job.personId === person.id,
+    ),
+  )
+  const upsertPrintJob = useImageStore((state) => state.upsertPrintJob)
+
   // Person
   const { data: people = [] } = usePeople()
   // Print labs
   const { data: printLabs = [] } = usePrintLabs()
-
-  const [printJob, setPrintJob] = useState<PrintJob>({
-    personId: person.id,
-    printLabId: 3,
-    size: "4x6",
-    paperType: "Satin",
-    sentToLabAt: null,
-    receivedFromLabAt: null,
-    deliveredAt: null,
-    deliveredTo: person.id,
-  })
 
   const paperSizeOptions = ["2x3", "4x6", "A4", "A3"].map((size) => ({
     label: size,
@@ -47,30 +43,27 @@ export default function PrintJob({ person }: Props) {
   }))
 
   function onSentToLabClear() {
-    setPrintJob((prev) => ({
-      ...prev,
+    upsertPrintJob(person.id, {
       sentToLabAt: null,
       receivedFromLabAt: null,
       deliveredAt: null,
       deliveredTo: person.id,
-    }))
+    })
   }
 
   function onReceivedFromLabClear() {
-    setPrintJob((prev) => ({
-      ...prev,
+    upsertPrintJob(person.id, {
       receivedFromLabAt: null,
       deliveredAt: null,
       deliveredTo: person.id,
-    }))
+    })
   }
 
   function onDeliveredAtClear() {
-    setPrintJob((prev) => ({
-      ...prev,
+    upsertPrintJob(person.id, {
       deliveredAt: null,
       deliveredTo: person.id,
-    }))
+    })
   }
 
   return (
@@ -88,12 +81,11 @@ export default function PrintJob({ person }: Props) {
             label: printLab.name,
             value: printLab.id,
           }))}
-          value={printJob.printLabId ?? ""}
+          value={printJob?.printLabId ?? ""}
           onChange={(value) =>
-            setPrintJob((prev) => ({
-              ...prev,
+            upsertPrintJob(person.id, {
               printLabId: value ? Number(value) : null,
-            }))
+            })
           }
         />
       </div>
@@ -104,10 +96,8 @@ export default function PrintJob({ person }: Props) {
           Icon={FrameCornersIcon}
           label="Paper size"
           options={paperSizeOptions}
-          value={printJob.size}
-          onChange={(value) =>
-            setPrintJob((prev) => ({ ...prev, size: value }))
-          }
+          value={printJob?.size ?? "4x6"}
+          onChange={(value) => upsertPrintJob(person.id, { size: value })}
         />
 
         {/* Paper type */}
@@ -115,10 +105,8 @@ export default function PrintJob({ person }: Props) {
           Icon={ScrollIcon}
           label="Paper type"
           options={paperTypeOptions}
-          value={printJob.paperType}
-          onChange={(value) =>
-            setPrintJob((prev) => ({ ...prev, paperType: value }))
-          }
+          value={printJob?.paperType ?? "Satin"}
+          onChange={(value) => upsertPrintJob(person.id, { paperType: value })}
         />
       </div>
 
@@ -126,22 +114,22 @@ export default function PrintJob({ person }: Props) {
         {/* Sent date */}
         <PrintJobDatePicker
           Icon={ArrowFatUpIcon}
-          label="Sent to lab"
-          value={printJob.sentToLabAt}
+          label="Sent"
+          value={printJob?.sentToLabAt ?? null}
           onChange={(value) =>
-            setPrintJob((prev) => ({ ...prev, sentToLabAt: value }))
+            upsertPrintJob(person.id, { sentToLabAt: value })
           }
           onClear={onSentToLabClear}
         />
 
-        {/* Recieved date */}
+        {/* Received date */}
         <PrintJobDatePicker
-          disabled={printJob.sentToLabAt == null}
+          disabled={printJob?.sentToLabAt == null}
           Icon={ArrowFatDownIcon}
-          label="Received from lab"
-          value={printJob.receivedFromLabAt}
+          label="Received"
+          value={printJob?.receivedFromLabAt ?? null}
           onChange={(value) =>
-            setPrintJob((prev) => ({ ...prev, receivedFromLabAt: value }))
+            upsertPrintJob(person.id, { receivedFromLabAt: value })
           }
           onClear={onReceivedFromLabClear}
         />
@@ -150,38 +138,31 @@ export default function PrintJob({ person }: Props) {
       <div className="flex items-center gap-4">
         {/* Delivered date */}
         <PrintJobDatePicker
-          disabled={printJob.receivedFromLabAt == null}
+          disabled={printJob?.receivedFromLabAt == null}
           Icon={EnvelopeIcon}
           label="Delivered"
-          value={printJob.deliveredAt}
+          value={printJob?.deliveredAt ?? null}
           onChange={(value) =>
-            setPrintJob((prev) => ({ ...prev, deliveredAt: value }))
+            upsertPrintJob(person.id, { deliveredAt: value })
           }
           onClear={onDeliveredAtClear}
         />
 
         {/* Delivered to */}
         <PrintJobSelect
-          disabled={
-            printJob.sentToLabAt == null &&
-            printJob.receivedFromLabAt == null &&
-            printJob.deliveredAt == null
-          }
+          disabled={printJob?.deliveredAt == null}
           Icon={UserCircleIcon}
           label="Delivered to"
-          options={[
-            ...people.map((person) => ({
-              label:
-                person.facebook !== null ? person.facebook : person.instagram!,
-              value: person.id,
-            })),
-          ]}
-          value={printJob.deliveredTo ?? 0}
+          options={people.map((person) => ({
+            label:
+              person.facebook !== null ? person.facebook : person.instagram!,
+            value: person.id,
+          }))}
+          value={printJob?.deliveredTo ?? person.id}
           onChange={(value) =>
-            setPrintJob((prev) => ({
-              ...prev,
+            upsertPrintJob(person.id, {
               deliveredTo: Number(value),
-            }))
+            })
           }
         />
       </div>

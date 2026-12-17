@@ -1,7 +1,7 @@
 import { PrinterIcon } from "@phosphor-icons/react"
 import { useImageStore } from "../../stores/useImageStore"
 import { CreateSectionHeader } from "../ui/CreateSectionHeader"
-import PrintJobPerson from "./PrintJob"
+import PrintJobPerson from "./PrintJobPerson"
 
 export default function PrintJobs() {
   // Images

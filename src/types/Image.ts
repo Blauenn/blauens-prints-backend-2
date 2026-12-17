@@ -30,4 +30,6 @@ export type ImportedImageData = {
   copyright: string
 }
 
+export type UploadImageData = Omit<ImportedImageData, "file">
+
 export type ImageRecord = typeof images.$inferSelect
