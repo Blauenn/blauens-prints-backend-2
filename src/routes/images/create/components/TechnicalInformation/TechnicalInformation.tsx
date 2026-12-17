@@ -49,11 +49,21 @@ export default function TechnicalInformation() {
 
       <div className="flex flex-col gap-2">
         {/* Camera information */}
-        <InformationLine
-          Icon={CameraIcon}
-          label="Camera + lens"
-          value={`${cameraName} ${cameraModel} + ${lensModel != "----" ? lensModel : "Unknown lens"}`}
-        />
+        <div>
+          <div className="flex items-center gap-3 opacity-50 font-semibold mb-2">
+            <CameraIcon weight="duotone" className="text-xl" />
+            <p className="text-sm">Camera + lens</p>
+          </div>
+
+          <div className="flex flex-col gap-1 opacity-90">
+            <p className="text-lg font-black">
+              {cameraName} {cameraModel}
+            </p>
+            {lensModel != "----" && (
+              <p className="text-sm font-semibold">{lensModel}</p>
+            )}
+          </div>
+        </div>
 
         <HorizontalLine className="my-3" />
 

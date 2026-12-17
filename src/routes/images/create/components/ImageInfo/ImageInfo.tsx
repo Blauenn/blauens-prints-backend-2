@@ -57,7 +57,7 @@ export default function ImageInfo() {
 
       <div className="h-128 flex gap-4">
         {/* Technical information */}
-        <div className="basis-[40%] min-w-0">
+        <div className="basis-[25%] min-w-0">
           <TechnicalInformation />
         </div>
       </div>
