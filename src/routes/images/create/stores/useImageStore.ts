@@ -15,6 +15,7 @@ type ImageState = {
 
   selectImage: (index: number) => void
   removeImage: (image: ImportedImageData) => void
+  clearImages: () => void
   addImages: (images: ImportedImageData[]) => void
 
   resolveSelectedPeople: (people: People[]) => void
@@ -74,6 +75,8 @@ export const useImageStore = create<ImageState>((set) => ({
 
       return { images, selectedIndex }
     }),
+
+  clearImages: () => set(() => ({ images: [], selectedIndex: null })),
 
   // Print jobs
   upsertPrintJob: (personId, updates) =>

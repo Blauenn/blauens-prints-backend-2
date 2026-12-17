@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useImageStore } from "./stores/useImageStore"
 import ImageInfo from "./components/ImageInfo/ImageInfo"
-import CreateNavbar from "./CreateNavbar"
+import CreateNavbar from "./components/Navbar/CreateNavbar"
 
 export const Route = createFileRoute("/images/create/")({
   component: RouteComponent,

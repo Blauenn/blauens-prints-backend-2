@@ -1,14 +1,16 @@
-import { CaretLeftIcon, TrashIcon } from "@phosphor-icons/react"
-import { useImageStore } from "./stores/useImageStore"
-import FileSelectorNavigation from "./components/FileSelector/FileSelectorNavigation"
-import FileSelector from "./components/FileSelector/FileSelector"
+import { BroomIcon, CaretLeftIcon, TrashIcon } from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
+import { useImageStore } from "../../stores/useImageStore"
+import FileSelectorNavigation from "../FileSelector/FileSelectorNavigation"
+import FileSelector from "../FileSelector/FileSelector"
+import HoldToConfirm from "#/components/ui/HoldToConfirm"
 
 export default function CreateNavbar() {
   // Images
   const image = useImageStore((state) => state.images[state.selectedIndex!])
   const imagesLength = useImageStore((state) => state.images.length)
   const removeImage = useImageStore((state) => state.removeImage)
+  const clearImages = useImageStore((state) => state.clearImages)
 
   return (
     <nav className="fixed z-50 w-full bg-surface text-foreground p-4">
@@ -25,10 +27,17 @@ export default function CreateNavbar() {
         {/* File selector navigation */}
         {imagesLength > 0 && (
           <div className="flex items-center gap-4">
+            {/* Clear images button */}
+            <HoldToConfirm timeout={1000} onComplete={clearImages}>
+              <button className="text-2xl hover:text-red-400 transition-all duration-200 cursor-grab">
+                <BroomIcon weight="duotone" />
+              </button>
+            </HoldToConfirm>
+
             {/* Delete image button */}
             <button
               onClick={() => removeImage(image)}
-              className="text-3xl hover:text-foreground/75 hover:text-red-400 transition-all duration-200 cursor-pointer"
+              className="text-3xl hover:text-red-400 transition-all duration-200 cursor-pointer"
             >
               <TrashIcon weight="duotone" />
             </button>
