@@ -13,6 +13,7 @@ import { ArrowFatDownIcon } from "@phosphor-icons/react/dist/ssr"
 import { usePeople } from "#/data/create/people/usePeople"
 import { usePrintLabs } from "#/data/create/printLabs/usePrintLabs"
 import { useImageStore } from "../../stores/useImageStore"
+import { useEffect } from "react"
 
 type Props = {
   person: People
@@ -66,6 +67,13 @@ export default function PrintJobPerson({ person }: Props) {
     })
   }
 
+  // Hydrate fields
+  useEffect(() => {
+    if (!printJob) {
+      upsertPrintJob(person.id, {})
+    }
+  }, [printJob, person.id, upsertPrintJob])
+
   return (
     <div className="bg-foreground/10 rounded-md p-4">
       <p className="text-xl font-semibold mb-4">
@@ -81,7 +89,7 @@ export default function PrintJobPerson({ person }: Props) {
             label: printLab.name,
             value: printLab.id,
           }))}
-          value={printJob?.printLabId ?? 1}
+          value={printJob?.printLabId!}
           onChange={(value) =>
             upsertPrintJob(person.id, {
               printLabId: value ? Number(value) : null,
@@ -96,7 +104,7 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={FrameCornersIcon}
           label="Paper size"
           options={paperSizeOptions}
-          value={printJob?.size ?? "4x6"}
+          value={printJob?.size!}
           onChange={(value) => upsertPrintJob(person.id, { size: value })}
         />
 
@@ -105,7 +113,7 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={ScrollIcon}
           label="Paper type"
           options={paperTypeOptions}
-          value={printJob?.paperType ?? "Matte"}
+          value={printJob?.paperType!}
           onChange={(value) => upsertPrintJob(person.id, { paperType: value })}
         />
       </div>
@@ -115,7 +123,7 @@ export default function PrintJobPerson({ person }: Props) {
         <PrintJobDatePicker
           Icon={ArrowFatUpIcon}
           label="Sent"
-          value={printJob?.sentToLabAt ?? "2023-01-01 12:00:00"}
+          value={printJob?.sentToLabAt ?? null}
           onChange={(value) =>
             upsertPrintJob(person.id, { sentToLabAt: value })
           }
@@ -127,7 +135,7 @@ export default function PrintJobPerson({ person }: Props) {
           disabled={printJob?.sentToLabAt == null}
           Icon={ArrowFatDownIcon}
           label="Received"
-          value={printJob?.receivedFromLabAt ?? "2023-01-01 12:00:00"}
+          value={printJob?.receivedFromLabAt ?? null}
           onChange={(value) =>
             upsertPrintJob(person.id, { receivedFromLabAt: value })
           }

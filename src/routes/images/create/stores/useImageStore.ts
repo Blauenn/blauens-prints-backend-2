@@ -94,9 +94,9 @@ export const useImageStore = create<ImageState>((set) => ({
         ? { ...existingJob, ...updates }
         : {
             personId,
-            printLabId: 1,
+            printLabId: 3,
             size: "4x6",
-            paperType: "Matte",
+            paperType: "Satin",
             sentToLabAt: "2023-01-01 12:00:00",
             receivedFromLabAt: "2023-01-01 12:00:00",
             deliveredAt: null,
