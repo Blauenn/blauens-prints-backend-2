@@ -1,4 +1,4 @@
-import { CaretLeftIcon, HashIcon } from "@phosphor-icons/react"
+import { CaretLeftIcon } from "@phosphor-icons/react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import SettingCategoryNumber from "./components/Settings/CategoryNumber/SettingCategoryNumber"
 
