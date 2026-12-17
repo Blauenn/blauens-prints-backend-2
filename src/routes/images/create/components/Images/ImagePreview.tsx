@@ -2,6 +2,7 @@ import { ImageBrokenIcon } from "@phosphor-icons/react"
 import { useImageStore } from "../../stores/useImageStore"
 
 export default function ImagePreview() {
+  // Images
   const selectedImage = useImageStore((state) =>
     state.selectedIndex !== null ? state.images[state.selectedIndex] : null,
   )

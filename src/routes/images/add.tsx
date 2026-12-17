@@ -3,13 +3,18 @@ import FileSelector from "./create/components/FileSelector/FileSelector"
 import FileSelectorNavigation from "./create/components/FileSelector/FileSelectorNavigation"
 import { useImageStore } from "./create/stores/useImageStore"
 import ImageInfo from "./create/components/ImageInfo/ImageInfo"
+import { TrashIcon } from "@phosphor-icons/react"
 
 export const Route = createFileRoute("/images/add")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  // Images
   const selectedIndex = useImageStore((state) => state.selectedIndex)
+  const image = useImageStore((state) => state.images[selectedIndex!])
+  const removeImage = useImageStore((state) => state.removeImage)
+
   const imagesLength = useImageStore((state) => state.images.length)
 
   return (
@@ -21,8 +26,18 @@ function RouteComponent() {
 
           {/* File selector navigation */}
           {imagesLength > 0 && (
-            <div className="flex items-center gap-3">
-              <FileSelectorNavigation />
+            <div className="flex items-center gap-4">
+              {/* Delete image button */}
+              <button
+                onClick={() => removeImage(image)}
+                className="text-3xl hover:text-foreground/75 hover:text-red-400 transition-all duration-200 cursor-pointer"
+              >
+                <TrashIcon weight="duotone" />
+              </button>
+
+              <div className="flex items-center gap-3">
+                <FileSelectorNavigation />
+              </div>
             </div>
           )}
         </div>

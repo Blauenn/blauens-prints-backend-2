@@ -13,8 +13,9 @@ type ImageState = {
     updates: Partial<Omit<PrintJob, "personId">>,
   ) => void
 
-  addImages: (images: ImportedImageData[]) => void
   selectImage: (index: number) => void
+  removeImage: (image: ImportedImageData) => void
+  addImages: (images: ImportedImageData[]) => void
 
   resolveSelectedPeople: (people: People[]) => void
   togglePerson: (person: People) => void
@@ -41,17 +42,37 @@ export const useImageStore = create<ImageState>((set) => ({
   images: [],
   selectedIndex: null,
 
+  selectImage: (index) =>
+    set((state) => {
+      if (index < 0 || index >= state.images.length) return state
+
+      return { selectedIndex: index }
+    }),
+
   addImages: (newImages) =>
     set((state) => ({
       images: [...state.images, ...newImages],
       selectedIndex: state.selectedIndex ?? (newImages.length > 0 ? 0 : null),
     })),
 
-  selectImage: (index) =>
+  removeImage: (image) =>
     set((state) => {
-      if (index < 0 || index >= state.images.length) return state
+      const index = state.images.indexOf(image)
 
-      return { selectedIndex: index }
+      if (index === -1) return state
+
+      const images = state.images.filter((_, i) => i !== index)
+
+      let selectedIndex = state.selectedIndex
+
+      if (selectedIndex === index) {
+        selectedIndex =
+          images.length > 0 ? Math.min(index, images.length - 1) : null
+      } else if (selectedIndex !== null && selectedIndex > index) {
+        selectedIndex -= 1
+      }
+
+      return { images, selectedIndex }
     }),
 
   // Print jobs

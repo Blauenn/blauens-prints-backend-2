@@ -94,7 +94,7 @@ export default function FileSelector() {
       {images.length > 0 ? (
         images.map((image, index) => (
           <FileImage
-            key={`${image.fileName}-${index}`}
+            key={`${image.fileName}-${image.dateTimeOriginal}`}
             image={image}
             index={index}
           />
