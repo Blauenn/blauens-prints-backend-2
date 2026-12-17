@@ -18,11 +18,17 @@ export default function PrintJobs() {
       />
 
       <div className="flex-1 min-h-0 overflow-y-auto">
-        <div className="w-full flex flex-col gap-4">
-          {selectedImage.people.map((person) => (
-            <PrintJobPerson key={person.id} person={person} />
-          ))}
-        </div>
+        {selectedImage.people.length > 0 ? (
+          <div className="w-full flex flex-col gap-4">
+            {selectedImage.people.map((person) => (
+              <PrintJobPerson key={person.id} person={person} />
+            ))}
+          </div>
+        ) : (
+          <div className="bg-foreground/10 text-foreground rounded-md w-full flex flex-col gap-4 p-4">
+            <p className="text-lg font-semibold opacity-50">No print jobs</p>
+          </div>
+        )}
       </div>
     </div>
   )

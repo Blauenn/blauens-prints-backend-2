@@ -17,6 +17,9 @@ type ImageState = {
 
   setNumber: (amount: number) => void
 
+  setThumbnailUrl: (thumbnailUrl: string) => void
+  setImageUrl: (imageUrl: string) => void
+
   addKeyword: (keyword: string) => void
   removeKeyword: (keyword: string) => void
   resetKeywords: () => void
@@ -127,6 +130,35 @@ export const useImageStore = create<ImageState>((set) => ({
       images[state.selectedIndex] = {
         ...selectedImage,
         number,
+      }
+
+      return { images }
+    }),
+
+  // Images URL
+  setThumbnailUrl: (thumbnailUrl) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...images[state.selectedIndex],
+        thumbnailUrl,
+      }
+
+      return { images }
+    }),
+
+  setImageUrl: (imageUrl) =>
+    set((state) => {
+      if (state.selectedIndex === null) return state
+
+      const images = [...state.images]
+
+      images[state.selectedIndex] = {
+        ...images[state.selectedIndex],
+        imageUrl,
       }
 
       return { images }

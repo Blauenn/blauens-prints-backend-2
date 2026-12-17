@@ -16,15 +16,17 @@ export default function Categories() {
         className="mb-4"
       />
 
-      {/* Category list */}
-      <div className="bg-foreground/10 rounded-md flex flex-wrap gap-3 p-3 mb-4">
-        {categories.map((category) => (
-          <CategoryItem key={category.id} category={category} />
-        ))}
-      </div>
+      <div className="min-h-0 overflow-y-auto">
+        {/* Category list */}
+        <div className="bg-foreground/10 rounded-md flex flex-wrap gap-3 p-3 mb-4">
+          {categories.map((category) => (
+            <CategoryItem key={category.id} category={category} />
+          ))}
+        </div>
 
-      {/* Category list */}
-      <CategoryNumber />
+        {/* Category number */}
+        <CategoryNumber />
+      </div>
     </div>
   )
 }

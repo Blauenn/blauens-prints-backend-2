@@ -1,9 +1,9 @@
 import {
-  ArrowFatLeftIcon,
-  ArrowFatRightIcon,
   AtIcon,
   FacebookLogoIcon,
   InstagramLogoIcon,
+  MinusCircleIcon,
+  PlusCircleIcon,
   XCircleIcon,
 } from "@phosphor-icons/react"
 import { useImageStore } from "../../stores/useImageStore"
@@ -131,9 +131,9 @@ export default function PersonInfo({
         {selectedImage.people.some(
           (person) => person.id === selectedPerson?.id,
         ) ? (
-          <ArrowFatLeftIcon weight="fill" className="text-3xl" />
+          <MinusCircleIcon weight="fill" className="text-3xl" />
         ) : (
-          <ArrowFatRightIcon weight="fill" className="text-3xl" />
+          <PlusCircleIcon weight="fill" className="text-3xl" />
         )}
       </button>
     </div>

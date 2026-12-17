@@ -8,7 +8,7 @@ export default function ImagePreview() {
 
   if (!selectedImage) {
     return (
-      <div className="aspect-3/2 bg-surface rounded-md shadow-md p-3">
+      <div className="h-full min-h-0 w-full bg-surface rounded-md shadow-md p-3">
         <div className="w-full h-full bg-foreground/10 text-foreground ">
           <div className="w-full h-full flex flex-col items-center justify-center gap-3 opacity-80">
             <ImageBrokenIcon className="text-4xl" />
@@ -22,6 +22,11 @@ export default function ImagePreview() {
   const { file } = selectedImage
 
   return (
-    <img src={URL.createObjectURL(file)} className="rounded-md shadow-md" />
+    <div className="h-full min-h-0 w-full bg-surface rounded-md shadow-md p-3 overflow-hidden flex items-center justify-center">
+      <img
+        src={URL.createObjectURL(file)}
+        className="max-h-full max-w-full object-contain rounded-md"
+      />
+    </div>
   )
 }

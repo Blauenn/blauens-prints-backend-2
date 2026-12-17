@@ -34,7 +34,7 @@ function RouteComponent() {
       </nav>
 
       <div className="p-6">
-        <div className="mt-60">
+        <div className="mt-56">
           {selectedIndex != null && imagesLength > 0 && <ImageInfo />}
         </div>
       </div>

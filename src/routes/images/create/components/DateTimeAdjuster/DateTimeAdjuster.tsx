@@ -1,5 +1,6 @@
 import {
   ArrowsClockwiseIcon,
+  CalendarIcon,
   ClockClockwiseIcon,
   ClockCounterClockwiseIcon,
   ClockIcon,
@@ -72,7 +73,7 @@ export default function DateTimeAdjuster({ compact = false }: Props) {
 
         {/* Date */}
         <div
-          className={`bg-foreground/10 rounded-md flex flex-col ${compact ? "p-3" : "p-4"}`}
+          className={`bg-foreground/10 rounded-md flex items-center justify-between ${compact ? "p-3" : "p-4"}`}
         >
           <p
             className={`${compact ? "text-2xl" : "text-4xl"} font-bold tracking-widest`}
@@ -81,6 +82,10 @@ export default function DateTimeAdjuster({ compact = false }: Props) {
             {String(dateTaken.getMonth() + 1).padStart(2, "0")}.
             {String(dateTaken.getDate()).padStart(2, "0")}
           </p>
+          <CalendarIcon
+            weight="duotone"
+            className={`${compact ? "text-xl" : "text-3xl"} opacity-40`}
+          />
         </div>
 
         {/* Time */}
@@ -88,7 +93,7 @@ export default function DateTimeAdjuster({ compact = false }: Props) {
           className={`bg-foreground/10 rounded-md flex items-center justify-between ${compact ? "px-3 py-2" : "p-4"}`}
         >
           <p
-            className={`${compact ? "text-2xl" : "text-4xl"} font-semibold tracking-widest tabular-nums`}
+            className={`${compact ? "text-2xl" : "text-4xl"} font-bold tracking-widest tabular-nums`}
           >
             {dateTaken.toLocaleTimeString("en-GB", { hour12: false })}
           </p>
