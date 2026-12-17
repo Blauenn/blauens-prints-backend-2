@@ -84,7 +84,7 @@ export default function ImageKit() {
       <CreateSectionHeader
         icon={ImageIcon}
         label="Image URLs"
-        className="mb-4"
+        className={`${!imageUrl && !thumbnailUrl && "animate-[pulse_1s_ease-in-out_infinite]"} mb-4`}
       />
 
       <div className="bg-foreground/10 rounded-md p-3 mb-6">
@@ -123,7 +123,9 @@ export default function ImageKit() {
         </button>
       </div>
 
-      <div className="flex flex-col items-center gap-4">
+      <div
+        className={`${!imageUrl && !thumbnailUrl && "animate-[pulse_1s_ease-in-out_infinite]"} flex flex-col items-center gap-4`}
+      >
         {/* Thumbnail URL */}
         <ImageInfoField
           Icon={ImageSquareIcon}
