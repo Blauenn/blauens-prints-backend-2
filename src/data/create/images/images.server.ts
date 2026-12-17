@@ -42,7 +42,8 @@ export async function uploadImageToDB(data: UploadImageData) {
           sentToLabAt: job.sentToLabAt,
           receivedFromLabAt: job.receivedFromLabAt,
           deliveredAt: job.deliveredAt,
-          deliveredTo: job.deliveredTo,
+          // deliveredTo should only inserted when the image is actually delivered.
+          deliveredTo: job.deliveredAt != null ? job.deliveredTo : null,
         })),
       )
     }
