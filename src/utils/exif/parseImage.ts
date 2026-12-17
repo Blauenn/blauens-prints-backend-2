@@ -73,13 +73,9 @@ export async function parseImage(
     resolvePeople(image.unresolvedPeople, image.people, people)
 
     // Category from keywords
-    const imageIdentity: {
-      category: number
-      number: number
-    } = parseCategory(image.keywords)
+    const imageIdentity = parseCategory(image.keywords)
 
     image.category = imageIdentity.category
-    image.number = imageIdentity.number
   } catch (error) {
     console.error(`Failed to parse image: ${file.name}`, error)
   }

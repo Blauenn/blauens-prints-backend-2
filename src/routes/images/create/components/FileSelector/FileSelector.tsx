@@ -3,6 +3,7 @@ import { useImageStore } from "../../stores/useImageStore"
 import { usePeople } from "#/data/create/people/usePeople"
 import { parseImages } from "#/utils/exif/parseImages"
 import FileImage from "./FileImage"
+import { useCategoryNumberStore } from "#/routes/settings/stores/useCategoryNumberStore"
 
 export default function FileSelector() {
   // Imported images
@@ -12,6 +13,9 @@ export default function FileSelector() {
   // People info from server
   const { data: people = [] } = usePeople()
 
+  // Setting
+  const categories = useCategoryNumberStore((state) => state.categories)
+
   // Input / Dropover
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -19,7 +23,11 @@ export default function FileSelector() {
   async function handleFiles(files: FileList | null) {
     if (!files) return
 
-    const parsedImages = await parseImages(Array.from(files), people)
+    const parsedImages = await parseImages(
+      Array.from(files),
+      people,
+      categories,
+    )
 
     addImages(parsedImages)
   }

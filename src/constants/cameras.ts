@@ -5,4 +5,4 @@ export const cameraBrandColors = {
   fujifilm: "text-green-600",
   panasonic: "text-blue-400",
   olympus: "text-blue-400",
-};
+}

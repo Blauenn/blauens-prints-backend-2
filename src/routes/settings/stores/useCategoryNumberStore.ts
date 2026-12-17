@@ -1,7 +1,7 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
-type CategoryStartingNumber = {
+export type CategoryStartingNumber = {
   id: number
   categoryName: string
   startingNumber: number
