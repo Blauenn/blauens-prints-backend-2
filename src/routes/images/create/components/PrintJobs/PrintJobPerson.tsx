@@ -1,6 +1,7 @@
 import type { People } from "#/types/People"
 import {
   ArrowFatUpIcon,
+  ClockCounterClockwiseIcon,
   EnvelopeIcon,
   FrameCornersIcon,
   PrinterIcon,
@@ -14,6 +15,7 @@ import { usePeople } from "#/data/create/people/usePeople"
 import { usePrintLabs } from "#/data/create/printLabs/usePrintLabs"
 import { useImageStore } from "../../stores/useImageStore"
 import { useEffect } from "react"
+import { usePreviousPrintJobStore } from "../../stores/usePreviousPrintJobStore"
 
 type Props = {
   person: People
@@ -32,6 +34,11 @@ export default function PrintJobPerson({ person }: Props) {
   const { data: people = [] } = usePeople()
   // Print labs
   const { data: printLabs = [] } = usePrintLabs()
+
+  // Date fields
+  const setPreviousDate = usePreviousPrintJobStore(
+    (state) => state.setPreviousDate,
+  )
 
   const paperSizeOptions = ["2x3", "4x6", "A4", "A3"].map((size) => ({
     label: size,
@@ -76,9 +83,32 @@ export default function PrintJobPerson({ person }: Props) {
 
   return (
     <div className="bg-foreground/10 rounded-md p-4">
-      <p className="text-xl font-semibold mb-4">
-        {person.facebook || person.instagram}
-      </p>
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <p className="text-xl font-semibold">
+          {person.facebook || person.instagram}
+        </p>
+
+        <button
+          onClick={() => {
+            const { previousDates } = usePreviousPrintJobStore.getState()
+
+            upsertPrintJob(person.id, {
+              ...(previousDates.sentToLabAt != null && {
+                sentToLabAt: previousDates.sentToLabAt,
+              }),
+              ...(previousDates.receivedFromLabAt != null && {
+                receivedFromLabAt: previousDates.receivedFromLabAt,
+              }),
+              ...(previousDates.deliveredAt != null && {
+                deliveredAt: previousDates.deliveredAt,
+              }),
+            })
+          }}
+          className="text-2xl text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"
+        >
+          <ClockCounterClockwiseIcon weight="bold" />
+        </button>
+      </div>
 
       <div className="flex flex-col gap-2 mb-4">
         {/* Print lab */}
@@ -124,9 +154,10 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={ArrowFatUpIcon}
           label="Sent"
           value={printJob?.sentToLabAt ?? null}
-          onChange={(value) =>
+          onChange={(value) => {
             upsertPrintJob(person.id, { sentToLabAt: value })
-          }
+            setPreviousDate("sentToLabAt", value)
+          }}
           onClear={onSentToLabClear}
         />
 
@@ -136,9 +167,10 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={ArrowFatDownIcon}
           label="Received"
           value={printJob?.receivedFromLabAt ?? null}
-          onChange={(value) =>
+          onChange={(value) => {
             upsertPrintJob(person.id, { receivedFromLabAt: value })
-          }
+            setPreviousDate("receivedFromLabAt", value)
+          }}
           onClear={onReceivedFromLabClear}
         />
       </div>
@@ -150,9 +182,10 @@ export default function PrintJobPerson({ person }: Props) {
           Icon={EnvelopeIcon}
           label="Delivered"
           value={printJob?.deliveredAt ?? null}
-          onChange={(value) =>
+          onChange={(value) => {
             upsertPrintJob(person.id, { deliveredAt: value })
-          }
+            setPreviousDate("deliveredAt", value)
+          }}
           onClear={onDeliveredAtClear}
         />
 
