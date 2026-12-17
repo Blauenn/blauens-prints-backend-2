@@ -207,14 +207,23 @@ export const useImageStore = create<ImageState>((set) => ({
     set((state) => {
       if (state.selectedIndex === null) return state
 
-      const selectedImage = state.images[state.selectedIndex]
+      const images = [...state.images]
+      const selectedImage = images[state.selectedIndex]
+
       if (!selectedImage) return state
 
-      const images = [...state.images]
+      const difference = number - selectedImage.number
+      const category = selectedImage.category
 
-      images[state.selectedIndex] = {
-        ...selectedImage,
-        number,
+      // Update the number of images from the selectedIndex onwards...
+      // within the same category.
+      for (let i = state.selectedIndex; i < images.length; i++) {
+        if (images[i].category !== category) continue
+
+        images[i] = {
+          ...images[i],
+          number: images[i].number + difference,
+        }
       }
 
       return { images }
