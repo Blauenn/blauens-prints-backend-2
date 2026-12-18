@@ -1,6 +1,7 @@
 import { CaretLeftIcon } from "@phosphor-icons/react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import SettingCategoryNumber from "./components/Settings/CategoryNumber/SettingCategoryNumber"
+import SettingCreatePage from "./components/Settings/CreatePage/SettingCreatePage"
 
 export const Route = createFileRoute("/settings/")({
   component: RouteComponent,
@@ -23,12 +24,21 @@ function RouteComponent() {
         </div>
       </nav>
 
-      <div className="pt-6 px-80">
+      <div className="pt-6 px-48">
         <div className="mt-28">
           <h1 className="text-3xl font-bold mb-8">Settings</h1>
 
-          {/* Default starting number */}
-          <SettingCategoryNumber />
+          <div className="flex gap-4">
+            {/* Default starting number */}
+            <div className="basis-[40%] min-w-0">
+              <SettingCategoryNumber />
+            </div>
+
+            {/* Create page */}
+            <div className="basis-[60%] min-w-0">
+              <SettingCreatePage />
+            </div>
+          </div>
         </div>
       </div>
     </>

@@ -10,7 +10,7 @@ export default function SettingCategoryNumber() {
   )
 
   return (
-    <div className="bg-surface text-foreground rounded-md p-4">
+    <div className="bg-surface text-foreground rounded-md p-5">
       <SettingSectionHeader
         Icon={HashIcon}
         label="Default starting number"
@@ -18,7 +18,7 @@ export default function SettingCategoryNumber() {
         className="mb-6"
       />
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-col gap-4">
         {categories.map((category) => (
           <SettingCategoryNumberSection
             key={category.id}
