@@ -51,7 +51,17 @@ export async function parseImage(
       image.height = exif?.ExifImageHeight ?? exif?.ImageHeight ?? bitmap.height
       bitmap.close()
     }
-    //
+
+    // Normalize into an array
+    const keywords = Array.isArray(exif?.subject)
+      ? exif.subject
+      : typeof exif?.subject === "string"
+        ? [exif.subject]
+        : []
+
+    image.keywords = keywords
+    image.newKeywords = [...keywords]
+
     // Category from keywords
     const imageIdentity = parseCategory(image.keywords)
 
@@ -72,16 +82,6 @@ export async function parseImage(
     image.newDateTimeOriginal = exif?.DateTimeOriginal
     image.people = []
     image.unresolvedPeople = peoplePlain
-
-    // Normalize into an array
-    const keywords = Array.isArray(exif?.subject)
-      ? exif.subject
-      : typeof exif?.subject === "string"
-        ? [exif.subject]
-        : []
-
-    image.keywords = keywords
-    image.newKeywords = [...keywords]
 
     image.photographer = exif?.Creator ?? exif?.Artist ?? ""
     image.copyright = exif?.Rights ?? exif?.Copyright ?? ""
