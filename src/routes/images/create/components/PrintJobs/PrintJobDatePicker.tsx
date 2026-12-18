@@ -44,8 +44,8 @@ export default function PrintJobDatePicker({
 
       <input
         disabled={disabled}
-        type="date"
-        value={value?.slice(0, 10) ?? ""}
+        type="datetime-local"
+        value={value ?? ""}
         onChange={(event) => onChange(event.target.value || null)}
         className="text-[14px] bg-foreground text-surface rounded-md px-3 py-1.5 disabled:opacity-25 disabled:cursor-not-allowed"
       />
