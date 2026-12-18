@@ -57,6 +57,10 @@ export default function PrintJobPerson({ person }: Props) {
       deliveredAt: null,
       deliveredTo: person.id,
     })
+
+    setPreviousDate("sentToLabAt", null)
+    setPreviousDate("receivedFromLabAt", null)
+    setPreviousDate("deliveredAt", null)
   }
 
   function onReceivedFromLabClear() {
@@ -65,6 +69,9 @@ export default function PrintJobPerson({ person }: Props) {
       deliveredAt: null,
       deliveredTo: person.id,
     })
+
+    setPreviousDate("receivedFromLabAt", null)
+    setPreviousDate("deliveredAt", null)
   }
 
   function onDeliveredAtClear() {
@@ -72,6 +79,8 @@ export default function PrintJobPerson({ person }: Props) {
       deliveredAt: null,
       deliveredTo: person.id,
     })
+
+    setPreviousDate("deliveredAt", null)
   }
 
   // Hydrate fields
@@ -93,15 +102,9 @@ export default function PrintJobPerson({ person }: Props) {
             const { previousDates } = usePreviousPrintJobStore.getState()
 
             upsertPrintJob(person.id, {
-              ...(previousDates.sentToLabAt != null && {
-                sentToLabAt: previousDates.sentToLabAt,
-              }),
-              ...(previousDates.receivedFromLabAt != null && {
-                receivedFromLabAt: previousDates.receivedFromLabAt,
-              }),
-              ...(previousDates.deliveredAt != null && {
-                deliveredAt: previousDates.deliveredAt,
-              }),
+              sentToLabAt: previousDates.sentToLabAt,
+              receivedFromLabAt: previousDates.receivedFromLabAt,
+              deliveredAt: previousDates.deliveredAt,
             })
           }}
           className="text-2xl text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"

@@ -1,30 +1,46 @@
 import { getNextImageNumber } from "../images/getNextImageNumber"
 
-const categoryMap: Record<string, number> = {
-  randoms: 5,
-  "four-legged friends": 4,
-  "non-bm-prints": 3,
-  wiwi: 1,
+type CategoryRule = {
+  category: number
+  terms: string[]
+  matchVolume?: boolean
 }
 
-export function parseCategory(keywords: string[]) {
-  let category = 1
+const defaultCategoryRules: CategoryRule[] = [
+  { category: 1, terms: ["wiwi"] },
+  {
+    category: 2,
+    terms: ["blauens meisterwerk"],
+    matchVolume: true,
+  },
+  { category: 3, terms: ["non-bm", "non-bm-prints", "non-bm prints"] },
+  { category: 4, terms: ["four-legged friends", "four legged friends"] },
+  { category: 6, terms: ["graduation", "graduation prints", "graduations"] },
+]
 
-  for (const keyword of keywords) {
-    const normalizedKeyword = keyword.toLowerCase()
+export function parseCategory(
+  keywords: string[],
+  rules: CategoryRule[] = defaultCategoryRules,
+) {
+  const matchedRule = rules.find((rule) =>
+    rule.terms.some((term) =>
+      keywords.some((keyword) => {
+        const normalizedKeyword = keyword.toLowerCase()
 
-    if (/^blauens meisterwerk \(vol\.\d+\)$/.test(normalizedKeyword)) {
-      category = 2
-      break
-    }
+        if (!normalizedKeyword.includes(term.toLowerCase())) {
+          return false
+        }
 
-    const mappedCategory = categoryMap[normalizedKeyword]
+        if (rule.matchVolume) {
+          return /\(vol\.\s*\d+\)/.test(normalizedKeyword)
+        }
 
-    if (mappedCategory !== undefined) {
-      category = mappedCategory
-      break
-    }
-  }
+        return true
+      }),
+    ),
+  )
+
+  const category = matchedRule?.category ?? 5
 
   return {
     category,

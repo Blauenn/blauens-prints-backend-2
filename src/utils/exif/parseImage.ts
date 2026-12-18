@@ -28,7 +28,7 @@ export async function parseImage(
   try {
     const exif = await exifr.parse(file, { xmp: true })
 
-    const flash = exif?.Flash?.startsWith("Flash fired") ?? false
+    image.fileName = exif?.PreservedFileName
 
     // Split "and" or "," into an array
     const peoplePlain = (exif?.ImageDescription ?? "")
@@ -51,8 +51,12 @@ export async function parseImage(
       image.height = exif?.ExifImageHeight ?? exif?.ImageHeight ?? bitmap.height
       bitmap.close()
     }
+    //
+    // Category from keywords
+    const imageIdentity = parseCategory(image.keywords)
 
-    image.fileName = exif?.PreservedFileName
+    image.category = imageIdentity.category
+
     image.cameraName = exif?.Make
     image.cameraModel = exif?.Model
     image.lensModel = exif?.LensModel
@@ -60,22 +64,29 @@ export async function parseImage(
     image.exposureTime = exif?.ExposureTime
     image.aperture = exif?.FNumber
     image.shotFocalLength = exif?.FocalLength
+
+    const flash = exif?.Flash?.startsWith("Flash fired") ?? false
     image.flash = flash
+
     image.dateTimeOriginal = exif?.DateTimeOriginal
     image.newDateTimeOriginal = exif?.DateTimeOriginal
     image.people = []
     image.unresolvedPeople = peoplePlain
-    image.keywords = exif?.subject ?? []
-    image.newKeywords = exif?.subject ?? []
+
+    // Normalize into an array
+    const keywords = Array.isArray(exif?.subject)
+      ? exif.subject
+      : typeof exif?.subject === "string"
+        ? [exif.subject]
+        : []
+
+    image.keywords = keywords
+    image.newKeywords = [...keywords]
+
     image.photographer = exif?.Creator ?? exif?.Artist ?? ""
     image.copyright = exif?.Rights ?? exif?.Copyright ?? ""
 
     resolvePeople(image.unresolvedPeople, image.people, people)
-
-    // Category from keywords
-    const imageIdentity = parseCategory(image.keywords)
-
-    image.category = imageIdentity.category
   } catch (error) {
     console.error(`Failed to parse image: ${file.name}`, error)
   }
