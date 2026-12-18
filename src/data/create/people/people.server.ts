@@ -1,7 +1,9 @@
 import { db } from "#/db"
-import { asc, sql } from "drizzle-orm"
-import { people as peopleTable } from "../../../../drizzle/schema"
+import { asc, eq, sql } from "drizzle-orm"
+import { people, people as peopleTable } from "../../../../drizzle/schema"
+import type { UpdatePersonData } from "#/types/People"
 
+// Select
 export async function getPeopleForImageImport() {
   return db
     .select({
@@ -16,6 +18,7 @@ export async function getPeopleForImageImport() {
     )
 }
 
+// Insert
 export async function createPerson(value: string, isInstagram: boolean) {
   const [person] = await db
     .insert(peopleTable)
@@ -31,4 +34,21 @@ export async function createPerson(value: string, isInstagram: boolean) {
     })
 
   return person
+}
+
+// Update
+export async function updatePerson(data: UpdatePersonData) {
+  const { id, ...fields } = data
+
+  // Remove fields that weren't provided
+  const updates = Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => value !== undefined),
+  )
+
+  // Nothing to update
+  if (Object.keys(updates).length === 0) {
+    return
+  }
+
+  await db.update(people).set(updates).where(eq(people.id, id))
 }

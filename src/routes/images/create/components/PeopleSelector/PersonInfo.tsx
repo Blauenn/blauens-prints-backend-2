@@ -10,6 +10,7 @@ import { useImageStore } from "../../stores/useImageStore"
 import type { People } from "#/types/People"
 import PersonInfoField from "./PersonInfoField"
 import { useEffect, useState } from "react"
+import { updatePerson } from "#/data/create/people/people.function"
 
 type Props = {
   selectedPerson: People
@@ -27,6 +28,43 @@ export default function PersonInfo({
   const togglePerson = useImageStore((state) => state.togglePerson)
 
   const [personDraft, setPersonDraft] = useState<People | null>(null)
+  const [isUpdating, setIsUpdating] = useState(false)
+
+  // Update
+  async function onUpdate() {
+    if (!personDraft) return
+
+    const updates: Partial<People> = {}
+
+    if (personDraft.facebook !== selectedPerson.facebook) {
+      updates.facebook = personDraft.facebook
+    }
+
+    if (personDraft.facebookHandle !== selectedPerson.facebookHandle) {
+      updates.facebookHandle = personDraft.facebookHandle
+    }
+
+    if (personDraft.instagram !== selectedPerson.instagram) {
+      updates.instagram = personDraft.instagram
+    }
+
+    if (Object.keys(updates).length === 0) return
+
+    try {
+      setIsUpdating(true)
+
+      await updatePerson({
+        data: {
+          id: selectedPerson.id,
+          ...updates,
+        },
+      })
+    } catch (error) {
+      console.error("Failed to update person:", error)
+    } finally {
+      setIsUpdating(false)
+    }
+  }
 
   // Sync person draft based on the selected person
   useEffect(() => {
@@ -40,36 +78,39 @@ export default function PersonInfo({
 
   return (
     <div className="relative min-w-0 flex-none bg-foreground/10 text-foreground rounded-md p-4">
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <p className="text-sm font-semibold opacity-60">Person information</p>
+      <div className="flex items-center justify-between gap-3 mb-6">
+        {/* Person name */}
+        <div className="flex items-center gap-2">
+          {selectedPerson.facebook ? (
+            <>
+              <FacebookLogoIcon
+                weight="fill"
+                className="text-xl text-blue-400"
+              />
+              <p className="text-lg font-semibold text-blue-400">
+                {selectedPerson.facebook}
+              </p>
+            </>
+          ) : (
+            <>
+              <InstagramLogoIcon
+                weight="fill"
+                className="text-xl text-pink-400"
+              />
+              <p className="text-lg font-semibold text-pink-400">
+                {selectedPerson.instagram}
+              </p>
+            </>
+          )}
+        </div>
 
+        {/* Dismiss button */}
         <button
           onClick={handleClear}
           className="text-md text-foreground/80 hover:text-foreground/50 transition-all duration-200 cursor-pointer"
         >
           <XCircleIcon weight="fill" />
         </button>
-      </div>
-
-      <div className="flex items-center gap-2 mb-4">
-        {selectedPerson.facebook ? (
-          <>
-            <FacebookLogoIcon weight="fill" className="text-xl text-blue-400" />
-            <p className="text-lg font-semibold text-blue-400">
-              {selectedPerson.facebook}
-            </p>
-          </>
-        ) : (
-          <>
-            <InstagramLogoIcon
-              weight="fill"
-              className="text-xl text-pink-400"
-            />
-            <p className="text-lg font-semibold text-pink-400">
-              {selectedPerson.instagram}
-            </p>
-          </>
-        )}
       </div>
 
       <div className="flex flex-col gap-4 mb-6">
@@ -113,8 +154,10 @@ export default function PersonInfo({
 
       {/* Update button */}
       <button
+        disabled={isUpdating}
         type="button"
-        className="text-sm bg-foreground hover:bg-foreground/75 text-surface rounded-md px-4 py-1.5 transition-all duration-200 cursor-pointer"
+        onClick={onUpdate}
+        className="text-sm bg-foreground hover:bg-foreground/75 text-surface rounded-md px-4 py-1.5 transition-all duration-200 cursor-pointer disabled:bg-foreground/25 disabled:cursor-not-allowed"
       >
         Update
       </button>

@@ -12,7 +12,7 @@ export type AddPersonToDBData = {
 
 export type UpdatePersonData = {
   id: number
-  facebook: string
-  facebookHandle: string
-  instagram: string
+  facebook?: string | null
+  facebookHandle?: string | null
+  instagram?: string | null
 }
