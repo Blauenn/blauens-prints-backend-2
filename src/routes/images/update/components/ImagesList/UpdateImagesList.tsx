@@ -6,13 +6,24 @@ import { CaretLeftIcon } from "@phosphor-icons/react"
 import UpdateImageSearchField from "./UpdateImageSearchField"
 import { useUpdateSearchStore } from "../../stores/useUpdateSearchStore"
 import { useDebounce } from "../../hooks/useDebounce"
+import { useDbImageStore } from "../../stores/useDbImageStore"
 
 export default function UpdateImagesList() {
+  // DB images
+  const setImages = useDbImageStore((state) => state.setImages)
+
+  // Search
   const searchQuery = useUpdateSearchStore((state) => state.searchQuery)
   const debouncedSearchQuery = useDebounce(searchQuery)
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     usePrints([], debouncedSearchQuery, ["dateTaken"], true)
+
+  useEffect(() => {
+    if (!data) return
+
+    setImages(data.pages.flat())
+  }, [data, setImages])
 
   const observerTarget = useRef<HTMLDivElement>(null)
 
