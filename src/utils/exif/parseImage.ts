@@ -12,6 +12,7 @@ export async function parseImage(
     file,
     category: 1,
     fileName: file.name,
+    description: "",
     number: 0,
     imageUrl: "",
     thumbnailUrl: "",
@@ -29,9 +30,10 @@ export async function parseImage(
     const exif = await exifr.parse(file, { xmp: true })
 
     image.fileName = exif?.PreservedFileName
+    image.description = exif?.ImageDescription ?? ""
 
     // Split "and" or "," into an array
-    const peoplePlain = (exif?.ImageDescription ?? "")
+    const peoplePlain = (image.description ?? "")
       .split(/\s+and\s+|,/)
       .map((person: string) => person.trim())
       .filter(Boolean)

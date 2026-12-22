@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ImagesUpdateRouteImport } from './routes/images/update'
 import { Route as SettingsIndexRouteImport } from './routes/settings/index'
 import { Route as ImagesCreateIndexRouteImport } from './routes/images/create/index'
+import { Route as ImagesParseIndexRouteImport } from './routes/images/parse/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const ImagesCreateIndexRoute = ImagesCreateIndexRouteImport.update({
   path: '/images/create/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImagesParseIndexRoute = ImagesParseIndexRouteImport.update({
+  id: '/images/parse/',
+  path: '/images/parse/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/images/update': typeof ImagesUpdateRoute
   '/settings/': typeof SettingsIndexRoute
   '/images/create/': typeof ImagesCreateIndexRoute
+  '/images/parse/': typeof ImagesParseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/images/update': typeof ImagesUpdateRoute
   '/settings': typeof SettingsIndexRoute
   '/images/create': typeof ImagesCreateIndexRoute
+  '/images/parse': typeof ImagesParseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,21 @@ export interface FileRoutesById {
   '/images/update': typeof ImagesUpdateRoute
   '/settings/': typeof SettingsIndexRoute
   '/images/create/': typeof ImagesCreateIndexRoute
+  '/images/parse/': typeof ImagesParseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/images/update' | '/settings/' | '/images/create/'
+  fullPaths:
+    '/' | '/images/update' | '/settings/' | '/images/create/' | '/images/parse/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/images/update' | '/settings' | '/images/create'
-  id: '__root__' | '/' | '/images/update' | '/settings/' | '/images/create/'
+  to: '/' | '/images/update' | '/settings' | '/images/create' | '/images/parse'
+  id:
+    | '__root__'
+    | '/'
+    | '/images/update'
+    | '/settings/'
+    | '/images/create/'
+    | '/images/parse/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +83,7 @@ export interface RootRouteChildren {
   ImagesUpdateRoute: typeof ImagesUpdateRoute
   SettingsIndexRoute: typeof SettingsIndexRoute
   ImagesCreateIndexRoute: typeof ImagesCreateIndexRoute
+  ImagesParseIndexRoute: typeof ImagesParseIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImagesCreateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/images/parse/': {
+      id: '/images/parse/'
+      path: '/images/parse'
+      fullPath: '/images/parse/'
+      preLoaderRoute: typeof ImagesParseIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +131,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImagesUpdateRoute: ImagesUpdateRoute,
   SettingsIndexRoute: SettingsIndexRoute,
   ImagesCreateIndexRoute: ImagesCreateIndexRoute,
+  ImagesParseIndexRoute: ImagesParseIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

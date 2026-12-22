@@ -33,9 +33,12 @@ export default function CategoryNumber() {
       </div>
 
       {/* Number */}
-      <p className="text-6xl font-black text-end tracking-widest">
-        {selectedImage.number}
-      </p>
+      <input
+        type="number"
+        value={selectedImage.number}
+        onChange={(event) => setNumber(Number(event.target.value))}
+        className="w-40 bg-transparent text-6xl font-black text-end tracking-widest outline-none no-number-arrows"
+      />
     </div>
   )
 }

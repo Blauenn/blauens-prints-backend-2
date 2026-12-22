@@ -20,11 +20,17 @@ export default function ImageKit() {
   useEffect(() => {
     const originalFileName = selectedImage.file.name
     const lastDotIndex = originalFileName.lastIndexOf(".")
-
-    setFileName(
+    const fileNameWithoutExtension =
       lastDotIndex === -1
         ? originalFileName
-        : originalFileName.substring(0, lastDotIndex),
+        : originalFileName.substring(0, lastDotIndex)
+
+    const lastHyphenIndex = fileNameWithoutExtension.lastIndexOf("-")
+
+    setFileName(
+      lastHyphenIndex === -1
+        ? fileNameWithoutExtension
+        : fileNameWithoutExtension.substring(0, lastHyphenIndex),
     )
 
     setFileExtension(

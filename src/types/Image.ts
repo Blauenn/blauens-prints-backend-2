@@ -6,6 +6,7 @@ export type ImportedImageData = {
   file: File
   category: number
   fileName: string
+  description?: string
   number: number
   imageUrl: string
   thumbnailUrl: string
