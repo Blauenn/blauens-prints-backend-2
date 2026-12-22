@@ -28,10 +28,17 @@ function Home() {
         </Link>
 
         <Link
+          to="/images/update"
+          className="bg-surface hover:bg-surface/75 text-foreground rounded-md px-4 py-2 transition-all duration-200 cursor-pointer"
+        >
+          <p className="text-lg">Update</p>
+        </Link>
+
+        <Link
           to="/images/parse"
           className="bg-surface hover:bg-surface/75 text-foreground rounded-md px-4 py-2 transition-all duration-200 cursor-pointer"
         >
-          <p className="text-lg">Exif parser</p>
+          <p className="text-lg">Text parser</p>
         </Link>
       </div>
     </div>

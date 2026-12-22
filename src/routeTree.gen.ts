@@ -10,19 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ImagesUpdateRouteImport } from './routes/images/update'
 import { Route as SettingsIndexRouteImport } from './routes/settings/index'
 import { Route as ImagesCreateIndexRouteImport } from './routes/images/create/index'
 import { Route as ImagesParseIndexRouteImport } from './routes/images/parse/index'
+import { Route as ImagesUpdateIndexRouteImport } from './routes/images/update/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImagesUpdateRoute = ImagesUpdateRouteImport.update({
-  id: '/images/update',
-  path: '/images/update',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsIndexRoute = SettingsIndexRouteImport.update({
@@ -40,50 +35,59 @@ const ImagesParseIndexRoute = ImagesParseIndexRouteImport.update({
   path: '/images/parse/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImagesUpdateIndexRoute = ImagesUpdateIndexRouteImport.update({
+  id: '/images/update/',
+  path: '/images/update/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/images/update': typeof ImagesUpdateRoute
   '/settings/': typeof SettingsIndexRoute
   '/images/create/': typeof ImagesCreateIndexRoute
   '/images/parse/': typeof ImagesParseIndexRoute
+  '/images/update/': typeof ImagesUpdateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/images/update': typeof ImagesUpdateRoute
   '/settings': typeof SettingsIndexRoute
   '/images/create': typeof ImagesCreateIndexRoute
   '/images/parse': typeof ImagesParseIndexRoute
+  '/images/update': typeof ImagesUpdateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/images/update': typeof ImagesUpdateRoute
   '/settings/': typeof SettingsIndexRoute
   '/images/create/': typeof ImagesCreateIndexRoute
   '/images/parse/': typeof ImagesParseIndexRoute
+  '/images/update/': typeof ImagesUpdateIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/images/update' | '/settings/' | '/images/create/' | '/images/parse/'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/images/update' | '/settings' | '/images/create' | '/images/parse'
-  id:
-    | '__root__'
     | '/'
-    | '/images/update'
     | '/settings/'
     | '/images/create/'
     | '/images/parse/'
+    | '/images/update/'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/' | '/settings' | '/images/create' | '/images/parse' | '/images/update'
+  id:
+    | '__root__'
+    | '/'
+    | '/settings/'
+    | '/images/create/'
+    | '/images/parse/'
+    | '/images/update/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ImagesUpdateRoute: typeof ImagesUpdateRoute
   SettingsIndexRoute: typeof SettingsIndexRoute
   ImagesCreateIndexRoute: typeof ImagesCreateIndexRoute
   ImagesParseIndexRoute: typeof ImagesParseIndexRoute
+  ImagesUpdateIndexRoute: typeof ImagesUpdateIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -93,13 +97,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/images/update': {
-      id: '/images/update'
-      path: '/images/update'
-      fullPath: '/images/update'
-      preLoaderRoute: typeof ImagesUpdateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/': {
@@ -123,15 +120,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImagesParseIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/images/update/': {
+      id: '/images/update/'
+      path: '/images/update'
+      fullPath: '/images/update/'
+      preLoaderRoute: typeof ImagesUpdateIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ImagesUpdateRoute: ImagesUpdateRoute,
   SettingsIndexRoute: SettingsIndexRoute,
   ImagesCreateIndexRoute: ImagesCreateIndexRoute,
   ImagesParseIndexRoute: ImagesParseIndexRoute,
+  ImagesUpdateIndexRoute: ImagesUpdateIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
