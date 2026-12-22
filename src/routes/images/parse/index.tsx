@@ -15,6 +15,7 @@ export const Route = createFileRoute("/images/parse/")({
 
 function RouteComponent() {
   const images = useImageStore((state) => state.images)
+  const imagesLength = images.length
 
   const [isParsed, setIsParsed] = useState(false)
 
@@ -27,7 +28,14 @@ function RouteComponent() {
       <CreateNavbar />
 
       <div className="p-6">
-        <div className="mt-56 flex flex-col gap-4">
+        <div
+          className={`${imagesLength > 0 ? "mt-60" : "mt-56"} flex flex-col gap-4`}
+        >
+          <div className="flex items-center gap-4 mb-2">
+            <h1 className="text-2xl font-semibold">Image to text parser</h1>
+          </div>
+
+          {/* Parse button */}
           <button
             onClick={handleParse}
             disabled={images.length === 0}

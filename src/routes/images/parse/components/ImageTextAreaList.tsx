@@ -68,6 +68,7 @@ export default function ImageTextAreaList({ isParsed }: Props) {
         return (
           <ImageTextArea
             key={`${image.file.name}-${index}`}
+            index={index}
             selected={selectedIndex == index}
             number={number}
             description={description}

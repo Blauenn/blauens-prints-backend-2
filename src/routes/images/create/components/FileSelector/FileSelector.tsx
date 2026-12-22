@@ -48,23 +48,28 @@ export default function FileSelector() {
     if (selectedIndex === null || !containerRef.current) return
 
     const container = containerRef.current
+
     const selectedImage = container.querySelector(
       `[data-image-index="${selectedIndex}"]`,
     ) as HTMLElement | null
 
     if (!selectedImage) return
 
-    const nextImage = container.querySelector(
-      `[data-image-index="${Math.min(images.length - 1, selectedIndex + 2)}"]`,
-    ) as HTMLElement | null
+    const containerRect = container.getBoundingClientRect()
+    const imageRect = selectedImage.getBoundingClientRect()
 
-    if (!nextImage) return
-
-    container.scrollTo({
-      left:
-        nextImage.offsetLeft + nextImage.offsetWidth - container.clientWidth,
-      behavior: "smooth",
-    })
+    if (imageRect.left < containerRect.left) {
+      container.scrollTo({
+        left: container.scrollLeft + imageRect.left - containerRect.left - 128,
+        behavior: "smooth",
+      })
+    } else if (imageRect.right > containerRect.right) {
+      container.scrollTo({
+        left:
+          container.scrollLeft + imageRect.right - containerRect.right + 128,
+        behavior: "smooth",
+      })
+    }
   }, [selectedIndex])
 
   return (

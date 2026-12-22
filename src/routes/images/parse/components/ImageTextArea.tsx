@@ -1,7 +1,9 @@
 import { CheckIcon, CopyIcon, LightningIcon } from "@phosphor-icons/react"
 import { useState } from "react"
+import { useImageStore } from "../../create/stores/useImageStore"
 
 type Props = {
+  index: number
   selected: boolean
   number: number
   description: string
@@ -10,12 +12,16 @@ type Props = {
 }
 
 export default function ImageTextArea({
+  index,
   selected,
   number,
   description,
   flash,
   text,
 }: Props) {
+  // Images
+  const selectImage = useImageStore((state) => state.selectImage)
+
   const [isCopied, setIsCopied] = useState(false)
 
   async function handleCopy() {
@@ -26,7 +32,8 @@ export default function ImageTextArea({
 
   return (
     <div
-      className={`${!selected && "opacity-50"} bg-surface text-foreground rounded-md p-3 transition-all duration-200`}
+      onClick={() => selectImage(index)}
+      className={`${!selected && "opacity-75 hover:opacity-100"} bg-surface text-foreground rounded-md p-3 transition-all duration-200 cursor-pointer`}
     >
       <div className="flex items-center gap-4 justify-between p-1 mb-3">
         <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -43,7 +50,10 @@ export default function ImageTextArea({
         </div>
 
         <button
-          onClick={handleCopy}
+          onClick={(event) => {
+            event.stopPropagation()
+            handleCopy()
+          }}
           className={`
     flex items-center gap-2 shrink-0 rounded-md px-2 py-1
     transition-all duration-200 cursor-pointer
