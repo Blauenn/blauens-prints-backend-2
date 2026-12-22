@@ -16,8 +16,12 @@ export default function UpdateImagesList() {
   const searchQuery = useUpdateSearchStore((state) => state.searchQuery)
   const debouncedSearchQuery = useDebounce(searchQuery)
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    usePrints([], debouncedSearchQuery, ["dateTaken"], true)
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = usePrints(
+    [],
+    debouncedSearchQuery,
+    ["dateTaken"],
+    true,
+  )
 
   useEffect(() => {
     if (!data) return
@@ -25,14 +29,16 @@ export default function UpdateImagesList() {
     setImages(data.pages.flat())
   }, [data, setImages])
 
+  // Load more
+  const listRef = useRef<HTMLDivElement>(null)
   const observerTarget = useRef<HTMLDivElement>(null)
-
   const images = data?.pages.flat() ?? []
 
   useEffect(() => {
     const target = observerTarget.current
+    const root = listRef.current
 
-    if (!target || !hasNextPage || isFetchingNextPage) return
+    if (!target || !root || !hasNextPage || isFetchingNextPage) return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -41,6 +47,7 @@ export default function UpdateImagesList() {
         }
       },
       {
+        root,
         rootMargin: "200px",
       },
     )
@@ -51,8 +58,8 @@ export default function UpdateImagesList() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage])
 
   return (
-    <div className="w-full bg-surface text-foreground h-screen">
-      <div className="w-full border-b border-foreground/25 p-4 mb-4">
+    <div className="w-full h-dvh bg-surface text-foreground flex flex-col overflow-hidden">
+      <div className="w-full border-b border-foreground/25 p-4 mb-3">
         {/* Header */}
         <Link
           to="/"
@@ -66,21 +73,16 @@ export default function UpdateImagesList() {
         <UpdateImageSearchField />
       </div>
 
-      <div className="h-full flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto p-2">
+      <div
+        ref={listRef}
+        className="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto p-2"
+      >
         {images.map((image) => (
           <UpdateImage key={image.image.id} image={image} />
         ))}
+
+        <div ref={observerTarget} className="h-4 shrink-0" />
       </div>
-
-      <div ref={observerTarget} className="h-4 shrink-0" />
-
-      {isLoading && (
-        <p className="text-center p-3 shrink-0">Loading images...</p>
-      )}
-
-      {isFetchingNextPage && (
-        <p className="text-center p-3 shrink-0">Loading more images...</p>
-      )}
     </div>
   )
 }
